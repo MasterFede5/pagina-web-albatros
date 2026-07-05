@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Revolver from '../components/Revolver.astro';
+import { site, about, logros, direccion, certificadores } from '../data/site';
+---
+<Layout
+  active="/nosotros"
+  title="Nosotros"
+  description="Conoce al Grupo Cultural Albatros: +18 años de excelencia educativa en Zumpango, de Preescolar a Secundaria. Misión, visión, política de calidad, logros y certificaciones internacionales."
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/plantel_albatros_1.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="sparkle" size={15} /> <span data-en="About us">Nosotros</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="More than a school,">Más que una escuela,</span>{' '}
+          <span class="gradient-text" data-en="a community that shapes the future.">una comunidad que forma el futuro.</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en={`Educational excellence for +${site.years} years`}>Excelencia educativa desde hace +{site.years} años</b>
+          <span data-en=" in Zumpango, State of Mexico — from Preschool to Secondary, with a comprehensive model that prepares both minds and hearts."> en Zumpango, Estado de México — de Preescolar a Secundaria, con un modelo integral que prepara mentes y corazones.</span>
+        </p>
+        <div class="hero__badges reveal" data-delay="3">
+          <span class="badge"><Icon name="heart" size={15} /> <span data-en={site.motto.en}>{site.motto.es}</span></span>
+        </div>
+        <div class="hero__scroll"><span class="mouse"></span><span data-en="Scroll to explore">Desplázate para explorar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORIA ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="split reveal">
+        <div>
+          <span class="eyebrow"><Icon name="compass" size={15} /> <span data-en="Our story">Nuestra historia</span></span>
+          <h2 class="title"><span data-en="A trajectory built on">Una trayectoria forjada en</span> <span class="gradient-text" data-en="commitment">compromiso</span></h2>
+          <p class="lead mt-1" data-en="For more than 18 years we have been part of the growth of generations of families in Zumpango, offering an education that goes from Preschool to Secondary with the same passion for teaching since day one.">Desde hace más de 18 años somos parte del crecimiento de generaciones de familias en Zumpango, ofreciendo una educación que va de Preescolar a Secundaria con la misma pasión por enseñar desde el primer día.</p>
+          <ul>
+            <li><Icon name="check" size={21} /><span data-en="+18 years of educational tradition in Zumpango.">+18 años de tradición educativa en Zumpango.</span></li>
+            <li><Icon name="check" size={21} /><span data-en={`Administrative direction led by ${site.admin}.`}>Dirección administrativa a cargo de {site.admin}.</span></li>
+            <li><Icon name="check" size={21} /><span data-en="Two campuses, three educational levels, one shared vision.">Dos planteles, tres niveles educativos y una misma visión.</span></li>
+            <li><Icon name="check" size={21} /><span data-en="An integral model that prepares minds and hearts.">Un modelo integral que prepara mentes y corazones.</span></li>
+          </ul>
+        </div>
+        <div class="split__media">
+          <img src="/img/tecno_arq_5.jpg" alt="Grupo Cultural Albatros" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MISIÓN / VISIÓN / CALIDAD ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="target" size={15} /> <span data-en="What drives us">Lo que nos impulsa</span></span>
+        <h2 class="title"><span data-en="Mission, vision and">Misión, visión y</span> <span class="gradient-text" data-en="quality">calidad</span></h2>
+      </div>
+      <div class="grid grid-3">
+        <article id="mision" class="card reveal" data-delay="1">
+          <div class="card__icon"><Icon name="target" size={26} /></div>
+          <h3 data-en="Mission">Misión</h3>
+          <p data-en={about.mision.en}>{about.mision.es}</p>
+        </article>
+        <article id="vision" class="card reveal" data-delay="2">
+          <div class="card__icon"><Icon name="eye" size={26} /></div>
+          <h3 data-en="Vision">Visión</h3>
+          <p data-en={about.vision.en}>{about.vision.es}</p>
+        </article>
+        <article id="calidad" class="card reveal" data-delay="3">
+          <div class="card__icon"><Icon name="shield" size={26} /></div>
+          <h3 data-en="Quality Policy">Política de Calidad</h3>
+          <p data-en={about.calidad.en}>{about.calidad.es}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOGROS ===================== -->
+  <section id="logros" class="section--tight">
+    <div class="container">
+      <div class="glass" style="padding:clamp(32px,5vw,56px)">
+        <div class="section__head">
+          <span class="eyebrow"><Icon name="trophy" size={15} /> <span data-en="Proven excellence">Excelencia comprobada</span></span>
+          <h2 class="title"><span data-en="Achievement after">Logro tras</span> <span class="gradient-text--red" data-en="achievement">logro</span></h2>
+        </div>
+        <div class="grid grid-2">
+          {logros.map((l, i) => (
+            <div class="medal reveal" data-delay={(i % 2) + 1}>
+              <span class="medal__ico"><Icon name={l.icon} size={24} /></span>
+              <div>
+                <h4>{l.year && <span style="color:var(--c-gold)">{l.year} · </span>}<span data-en={l.title.en}>{l.title.es}</span></h4>
+                <p data-en={l.desc.en}>{l.desc.es}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CERTIFICACIONES ===================== -->
+  <section id="certificaciones" class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="badge" size={15} /> <span data-en="International endorsement">Respaldo internacional</span></span>
+        <h2 class="title"><span data-en="English with">Inglés con</span> <span class="gradient-text" data-en="global certification">certificación internacional</span></h2>
+        <p class="lead" data-en="Our students prepare for and obtain internationally recognized English certifications. We are a Cambridge Quality Institution, an endorsement of the rigor and excellence of our language program.">Nuestros alumnos se preparan y obtienen certificaciones de inglés reconocidas en todo el mundo. Somos Institución Quality Cambridge, un respaldo al rigor y la excelencia de nuestro programa de idiomas.</p>
+      </div>
+      <div class="grid grid-2">
+        {certificadores.map((c, i) => (
+          <a class="card card--link reveal" href={c.url} target="_blank" rel="noopener" data-delay={i + 1}>
+            <div class="card__icon"><Icon name={i === 0 ? 'badge' : 'globe'} size={26} /></div>
+            <h3 data-en={c.name}>{c.name}</h3>
+            <p data-en="Internationally recognized English certification that endorses each student's level of proficiency.">Certificación de inglés reconocida internacionalmente que avala el nivel de dominio de cada alumno.</p>
+            <span class="btn btn--ghost" style="margin-top:18px"><span data-en="Visit site">Visitar sitio</span><Icon name="arrowRight" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DIRECCIÓN (revólver) ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="users" size={15} /> <span data-en="Our leadership">Nuestra dirección</span></span>
+        <h2 class="title"><span data-en="The leadership behind every">El liderazgo detrás de cada</span> <span class="gradient-text" data-en="generation">generación</span></h2>
+        <p class="lead center" data-en="Five directors, one shared commitment: to accompany every stage with experience, warmth and excellence. Scroll to meet them.">Cinco direcciones, un mismo compromiso: acompañar cada etapa con experiencia, calidez y excelencia. Desplázate para conocerlas.</p>
+      </div>
+    </div>
+  </section>
+
+  <Revolver
+    id="rev-direccion"
+    items={direccion}
+    brandTitle="DIRECCIÓN"
+    brandSub={{ es: 'Liderazgo que inspira', en: 'Leadership that inspires' }}
+    eyebrow={{ es: 'Equipo Directivo', en: 'Leadership Team' }}
+    mode={{ es: 'Modo Revólver · 2026', en: 'Revolver Mode · 2026' }}
+    centerImg="/img/panel/logo-hub.png"
+    centerLabel={{ es: 'Dirección', en: 'Leadership' }}
+    bottomQuote={{ es: 'Detrás de cada alumno, manos que guían su vuelo.', en: 'Behind every student, hands that guide their flight.' }}
+    bottomSub={{ es: 'Cinco direcciones · dos planteles', en: 'Five directors · two campuses' }}
+    perItemVh={34}
+  />
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Admissions open">Inscripciones abiertas</span></span>
+        <h2 class="title"><span data-en="Become part of our">Forma parte de nuestra</span> <span class="gradient-text" data-en="story">historia</span></h2>
+        <p class="lead center" data-en="Discover everything Grupo Cultural Albatros has to offer your family. Enroll or book a visit to meet us in person.">Descubre todo lo que el Grupo Cultural Albatros tiene para tu familia. Inscríbete o agenda una visita para conocernos en persona.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en="Enroll">Inscríbete</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en="Book a visit">Agenda una visita</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

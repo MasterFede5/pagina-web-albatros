@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { ui } from '../data/site';
+import galleryData from '../data/gallery.json';
+
+const { categories, items } = galleryData as {
+  categories: { id: string; es: string; en: string; count: number }[];
+  items: { src: string; cat: string }[];
+};
+const catOf = (id: string) => categories.find((c) => c.id === id);
+---
+<Layout
+  active="/galeria"
+  title="Galería"
+  description="Galería del Grupo Cultural Albatros: eventos, torneos de natación, vida escolar y nuestros planteles Tecno y Albatros en Zumpango."
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center reveal"><Icon name="palette" size={15} /> <span data-en="Gallery">Galería</span></span>
+        <h2 class="title reveal" data-delay="1">
+          <span data-en="Moments that tell">Momentos que cuentan</span>{' '}
+          <span class="gradient-text" data-en="our story">nuestra historia</span>
+        </h2>
+        <p class="lead center reveal" data-delay="2" data-en="Events, swim meets, celebrations and everyday school life across our Tecno and Albatros campuses. Filter and tap any photo to view it full screen.">Eventos, torneos de natación, celebraciones y la vida escolar de cada día en nuestros planteles Tecno y Albatros. Filtra y toca cualquier foto para verla en pantalla completa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERÍA ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="gallery reveal">
+        <div class="gallery__filters">
+          <button class="filter is-active" data-cat="all" type="button"><span data-en={ui.all.en}>{ui.all.es}</span></button>
+          {categories.map((c) => (
+            <button class="filter" data-cat={c.id} type="button"><span data-en={c.en}>{c.es}</span></button>
+          ))}
+        </div>
+        <div class="gallery__grid">
+          {items.map((it) => {
+            const c = catOf(it.cat);
+            return (
+              <figure class="gallery__item" data-cat={it.cat}>
+                <img src={it.src} alt="" loading="lazy" decoding="async" />
+                <figcaption data-en={c?.en}>{c?.es}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Be part of the next photo">Sé parte de la próxima foto</span></span>
+        <h2 class="title"><span data-en="Their story begins">Su historia empieza</span> <span class="gradient-text" data-en="here">aquí</span></h2>
+        <p class="lead center" data-en="Book a visit, get to know our campuses in person and discover the life behind every image.">Agenda una visita, conoce nuestros planteles en persona y descubre la vida que late detrás de cada imagen.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

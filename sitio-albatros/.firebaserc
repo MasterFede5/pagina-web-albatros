@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "default": "proyecto-muestra-adebd"
+  },
+  "targets": {
+    "proyecto-muestra-adebd": {
+      "hosting": {
+        "main": [
+          "proyecto-muestra-adebd"
+        ],
+        "lms": [
+          "albatros-campus-muestra"
+        ],
+        "robot": [
+          "albatros-robot-muestra"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

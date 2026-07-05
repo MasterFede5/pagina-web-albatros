@@ -1,0 +1,193 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { planteles, ui } from '../data/site';
+---
+<Layout
+  active="/admisiones"
+  title="Admisiones"
+  description="Inscripciones abiertas en el Grupo Cultural Albatros, Zumpango. Conoce el proceso de admisión, requisitos, preguntas frecuentes y agenda tu visita a Colegio Tecno o Colegio Albatros."
+  image="/img/familia_002.jpg"
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/familia_002.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="sparkle" size={15} /> <span data-en="Admissions">Admisiones</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="Enrollment">Inscripciones</span>{' '}
+          <span class="gradient-text" data-en="now open">abiertas</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en="A warm welcome to your family">Te damos la bienvenida a tu familia</b>
+          <span data-en=" — begin the journey toward an education that nurtures minds and hearts, from Preschool to Secondary."> — comienza el camino hacia una educación que forma mentes y corazones, de Preescolar a Secundaria.</span>
+        </p>
+        <div class="hero__cta btn-row reveal" data-delay="3">
+          <a class="btn btn--red btn--lg" href={`https://wa.me/${planteles[0].whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en="Contact us">Contáctanos</span></a>
+        </div>
+        <div class="hero__badges reveal" data-delay="4">
+          <span class="badge"><Icon name="check" size={15} /> <span data-en="Personalized guidance">Acompañamiento personalizado</span></span>
+          <span class="badge"><Icon name="building" size={15} /> <span data-en="Two campuses in Zumpango">Dos planteles en Zumpango</span></span>
+          <span class="badge"><Icon name="heart" size={15} /> <span data-en="A safe, caring environment">Ambiente seguro y cálido</span></span>
+        </div>
+        <div class="hero__scroll"><span class="mouse"></span><span data-en={ui.scroll.en}>{ui.scroll.es}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESO ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="compass" size={15} /> <span data-en="Admission process">Proceso de admisión</span></span>
+        <h2 class="title"><span data-en="Five simple steps to">Cinco pasos sencillos para</span> <span class="gradient-text" data-en="join us">unirte</span></h2>
+        <p class="lead" data-en="We accompany you at every stage so that joining the Albatros family is a clear, warm and reassuring experience.">Te acompañamos en cada etapa para que sumarte a la familia Albatros sea una experiencia clara, cálida y tranquila.</p>
+      </div>
+      <div class="glass" style="padding:clamp(28px,4vw,48px)">
+        <div class="steps">
+          <div class="step reveal">
+            <span class="step__n"></span>
+            <div>
+              <h4 data-en="Book your visit">Agenda tu visita</h4>
+              <p data-en="Reach out by WhatsApp or phone and we'll set a date and time that works for your family.">Escríbenos por WhatsApp o llámanos y elegimos juntos la fecha y hora que mejor le convenga a tu familia.</p>
+            </div>
+          </div>
+          <div class="step reveal" data-delay="1">
+            <span class="step__n"></span>
+            <div>
+              <h4 data-en="Tour the campus and clear up your questions">Conoce el plantel y resuelve dudas</h4>
+              <p data-en="Walk our facilities, meet the team and discover our educational model up close.">Recorre nuestras instalaciones, conoce al equipo y descubre de cerca nuestro modelo educativo.</p>
+            </div>
+          </div>
+          <div class="step reveal" data-delay="2">
+            <span class="step__n"></span>
+            <div>
+              <h4 data-en="Submit documents">Entrega de documentos</h4>
+              <p data-en="Bring the required paperwork to formalize the application for your son or daughter.">Presenta la documentación requerida para formalizar la solicitud de tu hijo o hija.</p>
+            </div>
+          </div>
+          <div class="step reveal" data-delay="3">
+            <span class="step__n"></span>
+            <div>
+              <h4 data-en="Diagnostic test and interview">Examen diagnóstico y entrevista</h4>
+              <p data-en="A friendly assessment that helps us understand your child's needs and welcome them at their level.">Una evaluación amigable que nos ayuda a conocer las necesidades de tu hijo y recibirlo en su nivel.</p>
+            </div>
+          </div>
+          <div class="step reveal" data-delay="4">
+            <span class="step__n"></span>
+            <div>
+              <h4 data-en="Enrollment and welcome">Inscripción y bienvenida</h4>
+              <p data-en="Complete the enrollment and become part of the Albatros family. Their new story begins here.">Completa la inscripción y forma parte de la familia Albatros. Aquí comienza su nueva historia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REQUISITOS ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="split">
+        <div class="split__body reveal">
+          <span class="eyebrow"><Icon name="shield" size={15} /> <span data-en="Documents">Documentación</span></span>
+          <h2 class="title"><span data-en="What you'll need to">Lo que necesitas para</span> <span class="gradient-text--red" data-en="enroll">inscribir</span></h2>
+          <p class="lead" data-en="Have these documents ready to make the process quick and effortless. Our team will guide you through any detail.">Ten a la mano estos documentos para que el trámite sea rápido y sencillo. Nuestro equipo te orienta en cada detalle.</p>
+          <div class="btn-row mt-2">
+            <a class="btn btn--primary btn--lg" href={`https://wa.me/${planteles[0].whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span data-en={ui.whatsapp.en}>{ui.whatsapp.es}</span></a>
+          </div>
+        </div>
+        <div class="split__media reveal" data-delay="1">
+          <div class="glass" style="padding:clamp(26px,4vw,40px)">
+            <ul>
+              <li><Icon name="check" size={20} /> <span data-en="Birth certificate (original and copy)">Acta de nacimiento (original y copia)</span></li>
+              <li><Icon name="check" size={20} /> <span data-en="CURP (official ID number)">CURP</span></li>
+              <li><Icon name="check" size={20} /> <span data-en="Report cards or certificate from the previous level">Boletas o certificado del nivel previo</span></li>
+              <li><Icon name="check" size={20} /> <span data-en="Vaccination record">Cartilla de vacunación</span></li>
+              <li><Icon name="check" size={20} /> <span data-en="6 child-size photographs">6 fotografías tamaño infantil</span></li>
+              <li><Icon name="check" size={20} /> <span data-en="Guardian's official ID">Identificación del tutor</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="eye" size={15} /> <span data-en="Frequently asked questions">Preguntas frecuentes</span></span>
+        <h2 class="title"><span data-en="We answer your">Resolvemos tus</span> <span class="gradient-text" data-en="questions">dudas</span></h2>
+      </div>
+      <div class="acc reveal">
+        <div class="acc__item">
+          <button class="acc__head" type="button">
+            <span data-en="When can I enroll my child?">¿Cuándo puedo inscribir a mi hijo?</span>
+            <span class="ico"><Icon name="chevron" size={18} /></span>
+          </button>
+          <div class="acc__body">
+            <div><span data-en="Enrollment is open throughout the year. We recommend starting your application early to reserve a place; write to us and we'll tell you about availability for the level you're interested in.">Las inscripciones están abiertas durante todo el año. Te recomendamos iniciar tu solicitud con anticipación para reservar lugar; escríbenos y te contamos la disponibilidad del nivel que te interesa.</span></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button">
+            <span data-en="Is there an admission exam?">¿Hay examen de admisión?</span>
+            <span class="ico"><Icon name="chevron" size={18} /></span>
+          </button>
+          <div class="acc__body">
+            <div><span data-en="There is a friendly diagnostic test along with a short interview. It is not a filter to pass or fail: it helps us get to know your child and welcome them at the right level with the support they need.">Se aplica un examen diagnóstico amigable junto con una breve entrevista. No es un filtro para aprobar o reprobar: nos sirve para conocer a tu hijo y recibirlo en el nivel adecuado con el acompañamiento que necesita.</span></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button">
+            <span data-en="Which levels does each campus offer?">¿Qué niveles ofrece cada plantel?</span>
+            <span class="ico"><Icon name="chevron" size={18} /></span>
+          </button>
+          <div class="acc__body">
+            <div><span data-en="Colegio Tecno offers Preschool, Primary and Secondary. Colegio Albatros offers Preschool and Primary. Both share the same educational quality and our passion for teaching.">Colegio Tecno ofrece Preescolar, Primaria y Secundaria. Colegio Albatros ofrece Preescolar y Primaria. Ambos comparten la misma calidad educativa y nuestra pasión por enseñar.</span></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button">
+            <span data-en="How do I schedule a visit?">¿Cómo agendo una visita?</span>
+            <span class="ico"><Icon name="chevron" size={18} /></span>
+          </button>
+          <div class="acc__body">
+            <div><span data-en="It's very easy: message us on WhatsApp or call the campus of your choice, or use our contact page. We'll set a date so you can tour the facilities and meet our team.">Es muy fácil: escríbenos por WhatsApp o llama al plantel de tu preferencia, o usa nuestra página de contacto. Acordamos una fecha para que recorras las instalaciones y conozcas a nuestro equipo.</span></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__head" type="button">
+            <span data-en="Where can I check tuition and fees?">¿Dónde consulto costos?</span>
+            <span class="ico"><Icon name="chevron" size={18} /></span>
+          </button>
+          <div class="acc__body">
+            <div><span data-en="We'll gladly share the full, up-to-date information for each level directly with you. Message us on WhatsApp or contact your preferred campus and we'll send you all the details with no obligation.">Con gusto te compartimos la información completa y actualizada de cada nivel de forma directa. Escríbenos por WhatsApp o contacta tu plantel de preferencia y te enviamos todos los detalles sin compromiso.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Let's talk">Hablemos</span></span>
+        <h2 class="title"><span data-en="Choose your campus and">Elige tu plantel y</span> <span class="gradient-text" data-en="write to us">escríbenos</span></h2>
+        <p class="lead center" data-en="Send a message to the campus of your choice and our admissions team will help you with every step.">Manda un mensaje al plantel de tu preferencia y nuestro equipo de admisiones te ayudará en cada paso.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          {planteles.map((p) => (
+            <a class="btn btn--primary btn--lg" href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span data-en={p.name}>{p.name}</span></a>
+          ))}
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en="Contact page">Página de contacto</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

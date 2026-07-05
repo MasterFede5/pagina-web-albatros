@@ -1,0 +1,82 @@
+---
+import { nav, site, ui } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { active?: string }
+const { active = '/' } = Astro.props;
+const isActive = (href: string) => href === '/' ? active === '/' : active.startsWith(href);
+---
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <!-- Marca -->
+      <a class="brand" href="/" aria-label={site.name}>
+        <span class="brand__logo"><img src="/img/logo.svg" alt="" width="30" height="30" class="logo-mono" /></span>
+        <span class="brand__txt">
+          <span class="brand__name">{site.name}</span>
+          <span class="brand__tag" data-en={site.tagline.en}>{site.tagline.es}</span>
+        </span>
+      </a>
+
+      <!-- Enlaces escritorio -->
+      <nav class="nav__links" aria-label="Principal">
+        {nav.map((item) => item.sub ? (
+          <div class="dropdown">
+            <a class="navpill" href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span data-en={item.label.en}>{item.label.es}</span>
+              <span class="chev"><Icon name="chevron" size={12} /></span>
+            </a>
+            <div class="submenu">
+              {item.sub.map((s) => (
+                <a class="sublink" href={s.href}>
+                  <span class="dot" style={`background:var(--c-blue-light)`}></span>
+                  <span data-en={s.label.en}>{s.label.es}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a class="navpill" href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <span data-en={item.label.en}>{item.label.es}</span>
+          </a>
+        ))}
+      </nav>
+
+      <!-- Herramientas -->
+      <div class="nav__tools">
+        <button class="nav__tour" data-tour-open type="button">
+          <Icon name="compass" size={16} />
+          <span data-en={ui.tour.en}>{ui.tour.es}</span>
+        </button>
+        <a class="nav__tour" href="/campus/" aria-label="Campus Virtual">
+          <Icon name="graduation" size={16} />
+          <span data-en="Campus">Campus</span>
+        </a>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button class="lang__btn is-active" data-lang="es" type="button">ES</button>
+          <button class="lang__btn" data-lang="en" type="button">EN</button>
+        </div>
+        <span class="nav__cta">
+          <a class="btn btn--red" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+        </span>
+        <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" type="button"><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Menú móvil -->
+<div class="mobile-menu" id="mobileMenu">
+  {nav.map((item) => (
+    <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} data-en={item.label.en}>{item.label.es}</a>
+  ))}
+  <hr class="keyline" />
+  <a href="/campus/" class="btn btn--ghost btn--lg" style="justify-content:center"><Icon name="graduation" size={18} /><span data-en="Virtual Campus">Campus Virtual</span></a>
+  <a href="/admisiones" class="btn btn--red btn--lg" style="justify-content:center"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+  <button class="btn btn--ghost btn--lg" data-tour-open type="button" style="justify-content:center">
+    <Icon name="compass" size={18} /><span data-en={ui.startTour.en}>{ui.startTour.es}</span>
+  </button>
+  <div class="lang" role="group" aria-label="Idioma" style="align-self:flex-start;margin-top:8px">
+    <button class="lang__btn is-active" data-lang="es" type="button">ES</button>
+    <button class="lang__btn" data-lang="en" type="button">EN</button>
+  </div>
+</div>

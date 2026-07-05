@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Revolver from '../components/Revolver.astro';
+import { materias } from '../data/site';
+---
+<Layout
+  active="/materias"
+  title="Materias · Modo Revólver"
+  description="Explora las materias del Grupo Cultural Albatros en una experiencia inmersiva: diez caminos del conocimiento, un mismo horizonte — el futuro de tus hijos."
+  image="/img/panel/subj-4.webp"
+>
+  <Revolver
+    id="rev-materias"
+    items={materias}
+    brandTitle="ALBATROS"
+    brandSub={{ es: 'Educación que vuela alto', en: 'Education that soars' }}
+    eyebrow={{ es: 'Panel de Materias', en: 'Subjects Panel' }}
+    mode={{ es: 'Modo Revólver · 2026', en: 'Revolver Mode · 2026' }}
+    centerImg="/img/panel/logo-hub.png"
+    centerLabel={{ es: 'Materias', en: 'Subjects' }}
+    bottomQuote={{ es: 'Quince caminos, un mismo horizonte: tu futuro.', en: 'Fifteen paths, one horizon: your future.' }}
+    bottomSub={{ es: 'Cada materia, un vuelo por el conocimiento', en: 'Each subject, a flight through knowledge' }}
+    perItemVh={30}
+  />
+</Layout>

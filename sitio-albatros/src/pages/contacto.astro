@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site, planteles, ui } from '../data/site';
+---
+<Layout
+  active="/contacto"
+  title="Contacto"
+  description="Contacta al Grupo Cultural Albatros en Zumpango, Estado de México. Agenda una visita a Colegio Tecno o Colegio Albatros por WhatsApp, teléfono o correo."
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/plantel_tecno_5.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="send" size={15} /> <span data-en="Contact">Contacto</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span class="gradient-text" data-en="Let's talk">Hablemos</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <span data-en="Schedule a visit to our campuses in Zumpango, meet our team and discover why we are the best decision for your children's growth. We're here to help you.">Agenda una visita a nuestros planteles en Zumpango, conoce a nuestro equipo y descubre por qué somos la mejor decisión para el desarrollo de tus hijos. Estamos aquí para ayudarte.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORMULARIO + DATOS ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid grid-2">
+        <!-- ---------- IZQUIERDA: formulario WhatsApp ---------- -->
+        <div class="reveal">
+          <div class="section__head">
+            <span class="eyebrow"><Icon name="whatsapp" size={15} /> <span data-en="Write to us">Escríbenos</span></span>
+            <h2 class="title"><span data-en="Send your">Envía tu</span> <span class="gradient-text" data-en="message">mensaje</span></h2>
+            <p class="lead" data-en="Fill in the form and we'll continue the conversation on WhatsApp — quick and direct.">Completa el formulario y seguimos la conversación por WhatsApp — rápido y directo.</p>
+          </div>
+          <form data-wa-form data-wa-phone="5215561155122" class="glass" style="padding:clamp(24px,4vw,36px)">
+            <div class="field--row">
+              <div class="field">
+                <label for="f-nombre" data-en="Full name">Nombre completo</label>
+                <input id="f-nombre" name="nombre" type="text" required placeholder="Tu nombre" data-en-placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="f-telefono" data-en="Phone">Teléfono</label>
+                <input id="f-telefono" name="telefono" type="tel" placeholder="55 1234 5678" data-en-placeholder="55 1234 5678" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-email" data-en="Email">Correo electrónico</label>
+              <input id="f-email" name="email" type="email" placeholder="correo@ejemplo.com" data-en-placeholder="email@example.com" />
+            </div>
+            <div class="field--row">
+              <div class="field">
+                <label for="f-plantel" data-en="Campus of interest">Plantel de interés</label>
+                <select id="f-plantel" name="plantel">
+                  <option value="Colegio Tecno">Colegio Tecno</option>
+                  <option value="Colegio Albatros">Colegio Albatros</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-nivel" data-en="Level">Nivel</label>
+                <select id="f-nivel" name="nivel">
+                  <option value="Preescolar" data-en="Preschool">Preescolar</option>
+                  <option value="Primaria" data-en="Primary">Primaria</option>
+                  <option value="Secundaria" data-en="Secondary">Secundaria</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-mensaje" data-en="Message">Mensaje</label>
+              <textarea id="f-mensaje" name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte…" data-en-placeholder="Tell us how we can help you…"></textarea>
+            </div>
+            <button class="btn btn--red btn--lg" type="submit" style="width:100%;justify-content:center">
+              <Icon name="send" size={18} /><span data-en="Send via WhatsApp">Enviar por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ---------- DERECHA: datos por plantel ---------- -->
+        <div class="reveal" data-delay="1">
+          <div class="section__head">
+            <span class="eyebrow"><Icon name="building" size={15} /> <span data-en="Our campuses">Nuestros planteles</span></span>
+            <h2 class="title"><span data-en="Find">Encuéntranos en</span> <span class="gradient-text" data-en="us in Zumpango">Zumpango</span></h2>
+            <p class="lead" data-en="Two campuses, the same passion for teaching. Reach out through whichever channel you prefer.">Dos planteles, la misma pasión por enseñar. Contáctanos por el canal que prefieras.</p>
+          </div>
+          <div class="grid">
+            {planteles.map((p, i) => (
+              <article class="card reveal" data-delay={(i % 2) + 1}>
+                <h3>{p.name}</h3>
+                <p class="muted" data-en={p.badge.en}>{p.badge.es}</p>
+                <div class="campus__row" style="margin-top:14px"><Icon name="pin" size={18} /> <span>{p.address}</span></div>
+                <div class="btn-row mt-2" style="flex-wrap:wrap">
+                  <a class="btn btn--ghost" href={`tel:${p.phone.replace(/\s/g, '')}`}><Icon name="phone" size={16} /><span>{p.phone}</span></a>
+                  <a class="btn btn--ghost" href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /><span data-en="WhatsApp">WhatsApp</span></a>
+                </div>
+                <div class="btn-row mt-1" style="flex-wrap:wrap">
+                  <a class="btn btn--ghost" href={`mailto:${p.email}`}><Icon name="mail" size={16} /><span>{p.email}</span></a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAPAS ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="compass" size={15} /> <span data-en="How to get there">Cómo llegar</span></span>
+        <h2 class="title"><span data-en="Visit our">Visita nuestros</span> <span class="gradient-text" data-en="campuses">planteles</span></h2>
+        <p class="lead" data-en="Schedule an appointment and we'll be glad to give you a tour. For schedules, fees and availability, contact us directly.">Agenda una cita y con gusto te damos un recorrido. Para horarios, costos y disponibilidad, contáctanos directamente.</p>
+      </div>
+      <div class="grid grid-2">
+        {planteles.map((p, i) => (
+          <article class="campus reveal" data-delay={i + 1}>
+            <div class="campus__body">
+              <h3>{p.name}</h3>
+              <div class="campus__row"><Icon name="pin" size={18} /> <span>{p.address}</span></div>
+            </div>
+            <iframe
+              loading="lazy"
+              title={`Mapa ${p.name}`}
+              src={`https://www.google.com/maps?q=${p.coords[0]},${p.coords[1]}&z=16&output=embed`}
+              style="width:100%;height:300px;border:0;border-radius:var(--r-lg)"
+            ></iframe>
+            <div class="campus__actions">
+              <a class="btn btn--ghost" href={p.maps} target="_blank" rel="noopener"><Icon name="compass" size={16} /><span data-en={ui.howToGet.en}>{ui.howToGet.es}</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="We'd love to meet you">Nos encantará conocerte</span></span>
+        <h2 class="title"><span data-en="Their future starts">Su futuro empieza</span> <span class="gradient-text" data-en="here">aquí</span></h2>
+        <p class="lead center" data-en="Have a question about admissions, programs or schedules? Message us and we'll reply as soon as possible.">¿Tienes una duda sobre admisiones, programas u horarios? Escríbenos y te respondemos lo antes posible.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href={`https://wa.me/${planteles[0].whatsapp}`} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /><span data-en={ui.whatsapp.en}>{ui.whatsapp.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span><Icon name="arrowRight" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,31 @@
+---
+// Sección de video full-bleed con fallback a póster.
+//   - Modo fondo (default): autoplay + loop, se reproduce como telón cinematográfico.
+//   - Modo scrub: el video avanza con el scroll (sección alta, sticky).
+// Si `src` aún no existe, se muestra solo el póster. Suelta el archivo en /public/video.
+import Icon from './Icon.astro';
+interface Props {
+  src?: string;
+  poster: string;
+  scrub?: boolean;
+  full?: boolean;
+  badge?: string;
+  badgeEn?: string;
+  class?: string;
+}
+const { src, poster, scrub = false, full = false, badge, badgeEn, class: cls = '' } = Astro.props;
+---
+<section class:list={['videoband', scrub && 'videoband--scrub', full && 'videoband--full', cls]} data-scroll-video={scrub ? '' : undefined}>
+  <div class="videoband__media">
+    <img class="videoband__poster" src={poster} alt="" loading="lazy" decoding="async" />
+    {src && (
+      <video class="videoband__video" poster={poster} muted loop playsinline preload="metadata" autoplay={!scrub}>
+        <source src={src} type="video/mp4" />
+      </video>
+    )}
+  </div>
+  <div class="videoband__inner">
+    {badge && <span class="videoband__badge"><Icon name="play" size={13} /><span data-en={badgeEn ?? badge}>{badge}</span></span>}
+    <slot />
+  </div>
+</section>

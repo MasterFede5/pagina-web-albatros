@@ -1,0 +1,661 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Tour from '../components/Tour.astro';
+import Icon from '../components/Icon.astro';
+import { site, planteles } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+  image?: string;
+  lang?: 'es' | 'en';
+}
+const {
+  title,
+  description = 'Grupo Cultural Albatros — Excelencia educativa en Zumpango, Estado de México. De Preescolar a Secundaria: inglés Cambridge & Oxford, robótica, natación y deporte.',
+  active = Astro.url.pathname,
+  image = '/img/tecno_arq_1.jpg',
+  lang = 'es',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Excelencia Educativa`;
+const canonical = new URL(active, Astro.site ?? 'https://www.grupoculturalalbatros.com').toString();
+const wa = planteles[0].whatsapp;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#050a18" />
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'EducationalOrganization',
+      name: site.name,
+      slogan: site.tagline.es,
+      foundingDate: '2007',
+      areaServed: 'Zumpango, Estado de México',
+      address: planteles.map((p) => ({ '@type': 'PostalAddress', streetAddress: p.address })),
+      telephone: planteles.map((p) => p.phone),
+      email: planteles.map((p) => p.email),
+    })} />
+
+    <ClientRouter />
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <Nav active={active} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+    <Tour />
+
+    <!-- WhatsApp flotante -->
+    <a class="float-wa" href={`https://wa.me/${wa}`} target="_blank" rel="noopener" aria-label="WhatsApp" transition:persist>
+      <Icon name="whatsapp" size={30} />
+    </a>
+
+    <!-- Lightbox de galería (compartido) -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox__close" data-lb-close aria-label="Cerrar"><Icon name="x" size={22} /></button>
+      <button class="lightbox__nav lightbox__nav--prev" data-lb-prev aria-label="Anterior"><Icon name="arrowLeft" size={22} /></button>
+      <img id="lightboxImg" src="" alt="" />
+      <button class="lightbox__nav lightbox__nav--next" data-lb-next aria-label="Siguiente"><Icon name="arrowRight" size={22} /></button>
+    </div>
+
+    <script>
+      // ====================================================================
+      //  Motor de UI — se ejecuta en cada navegación (View Transitions)
+      // ====================================================================
+      const LANG_KEY = 'gca-lang';
+
+      function applyLang(lang) {
+        const root = document.documentElement;
+        root.setAttribute('lang', lang);
+        // texto
+        document.querySelectorAll('[data-en]').forEach((el) => {
+          if (el.dataset.es === undefined) el.dataset.es = el.textContent || '';
+          el.textContent = lang === 'en' ? (el.dataset.en || el.dataset.es) : el.dataset.es;
+        });
+        // placeholders
+        document.querySelectorAll('[data-en-placeholder]').forEach((el) => {
+          if (el.dataset.esPlaceholder === undefined) el.dataset.esPlaceholder = el.getAttribute('placeholder') || '';
+          el.setAttribute('placeholder', lang === 'en' ? el.dataset.enPlaceholder : el.dataset.esPlaceholder);
+        });
+        // estado de botones
+        document.querySelectorAll('[data-lang]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.lang === lang);
+        });
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+
+      function initLang() {
+        let lang = 'es';
+        try { lang = localStorage.getItem(LANG_KEY) || 'es'; } catch (e) {}
+        applyLang(lang);
+        document.querySelectorAll('[data-lang]').forEach((b) => {
+          b.addEventListener('click', () => applyLang(b.dataset.lang));
+        });
+      }
+
+      function initNav() {
+        const nav = document.getElementById('nav');
+        const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        const burger = document.getElementById('burger');
+        const menu = document.getElementById('mobileMenu');
+        if (burger && menu) {
+          const close = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false'); };
+          burger.addEventListener('click', () => {
+            const open = document.body.classList.toggle('menu-open');
+            burger.setAttribute('aria-expanded', String(open));
+          });
+          menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+        }
+      }
+
+      function initReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        els.forEach((e) => io.observe(e));
+      }
+
+      function initCounters() {
+        const nums = document.querySelectorAll('[data-count]');
+        if (!nums.length) return;
+        const run = (el) => {
+          const end = parseFloat(el.dataset.count);
+          const suffix = el.dataset.suffix || '';
+          const dur = 1400; let start = 0;
+          const t0 = performance.now();
+          const step = (t) => {
+            const p = Math.min((t - t0) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (Math.round(eased * end)).toString() + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } });
+        }, { threshold: 0.5 });
+        nums.forEach((n) => io.observe(n));
+      }
+
+      function initGallery() {
+        const root = document.querySelector('.gallery');
+        if (!root) return;
+        const items = Array.from(root.querySelectorAll('.gallery__item'));
+        // filtros
+        root.querySelectorAll('.filter').forEach((f) => {
+          f.addEventListener('click', () => {
+            root.querySelectorAll('.filter').forEach((x) => x.classList.remove('is-active'));
+            f.classList.add('is-active');
+            const cat = f.dataset.cat;
+            items.forEach((it) => it.classList.toggle('is-hidden', cat !== 'all' && it.dataset.cat !== cat));
+          });
+        });
+        // lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        if (!lb || !lbImg) return;
+        let cur = 0;
+        const visible = () => items.filter((it) => !it.classList.contains('is-hidden'));
+        const show = (i) => {
+          const list = visible(); if (!list.length) return;
+          cur = (i + list.length) % list.length;
+          const img = list[cur].querySelector('img');
+          lbImg.src = img.currentSrc || img.src;
+          lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        };
+        const closeLb = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+        items.forEach((it) => it.addEventListener('click', () => show(visible().indexOf(it))));
+        lb.querySelector('[data-lb-next]').addEventListener('click', () => show(cur + 1));
+        lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(cur - 1));
+        lb.querySelector('[data-lb-close]').addEventListener('click', closeLb);
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', (e) => {
+          if (!lb.classList.contains('is-open')) return;
+          if (e.key === 'Escape') closeLb();
+          if (e.key === 'ArrowRight') show(cur + 1);
+          if (e.key === 'ArrowLeft') show(cur - 1);
+        });
+      }
+
+      // -------- Videos (fallback a póster + autoplay seguro) --------
+      function initVideos() {
+        document.querySelectorAll('.videoband__video').forEach((video) => {
+          const reveal = () => video.classList.add('is-ready');
+          if (video.readyState >= 2) reveal();
+          video.addEventListener('loadeddata', reveal);
+          video.addEventListener('canplay', reveal);
+          const p = video.play && video.play();
+          if (p && p.catch) p.catch(() => {});
+        });
+      }
+
+      // -------- Scroll video (scrubbing por scroll) --------
+      function initScrollVideo() {
+        document.querySelectorAll('[data-scroll-video]').forEach((sec) => {
+          const video = sec.querySelector('video');
+          if (!video) return;
+          let ready = false;
+          video.addEventListener('loadedmetadata', () => (ready = true));
+          const onScroll = () => {
+            if (!ready || !video.duration) return;
+            const r = sec.getBoundingClientRect();
+            const total = r.height - window.innerHeight;
+            const p = Math.min(Math.max(-r.top / (total || 1), 0), 1);
+            video.currentTime = p * video.duration;
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+        });
+      }
+
+      // -------- Tour virtual --------
+      function initTour() {
+        const tour = document.getElementById('tour');
+        if (!tour) return;
+        const slides = Array.from(tour.querySelectorAll('.tour__slide'));
+        const chips = Array.from(tour.querySelectorAll('.tour__chip'));
+        const segs = Array.from(tour.querySelectorAll('.tour__seg__fill'));
+        const curEl = document.getElementById('tourCur');
+        const total = slides.length;
+        let idx = 0, timer = null, playing = false;
+        const AUTO = 6500;
+
+        const paintSegs = () => {
+          segs.forEach((f, i) => {
+            if (i < idx) { f.style.transition = 'none'; f.style.width = '100%'; }
+            else if (i > idx) { f.style.transition = 'none'; f.style.width = '0%'; }
+            else {
+              f.style.transition = 'none'; f.style.width = '0%'; void f.offsetWidth;
+              if (playing) { f.style.transition = 'width ' + AUTO + 'ms linear'; f.style.width = '100%'; }
+            }
+          });
+        };
+        const render = () => {
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          chips.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+          if (curEl) curEl.textContent = String(idx + 1);
+          const pv = tour.querySelector('[data-tour-prev]'), nx = tour.querySelector('[data-tour-next]');
+          if (pv) pv.disabled = idx === 0;
+          if (nx) nx.disabled = idx === total - 1;
+          if (chips[idx]) chips[idx].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+          paintSegs();
+        };
+        const go = (i) => { idx = Math.min(Math.max(i, 0), total - 1); render(); };
+        const next = () => { if (idx < total - 1) go(idx + 1); else stop(); };
+        const setPlayIcon = () => { const b = tour.querySelector('[data-tour-play]'); if (b) b.classList.toggle('is-playing', playing); };
+        const start = () => { playing = true; clearInterval(timer); timer = setInterval(next, AUTO); setPlayIcon(); paintSegs(); };
+        const stop = () => { playing = false; clearInterval(timer); setPlayIcon(); paintSegs(); };
+        const toggle = () => (playing ? stop() : start());
+
+        const resetParallax = () => slides.forEach((s) => {
+          const bg = s.querySelector('.tour__bg'), ct = s.querySelector('.tour__content');
+          if (bg) bg.style.transform = ''; if (ct) ct.style.transform = '';
+        });
+        const open = () => {
+          tour.classList.add('is-open'); tour.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden'; go(0); start();
+        };
+        const close = () => {
+          tour.classList.remove('is-open'); tour.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = ''; stop(); resetParallax();
+        };
+
+        document.querySelectorAll('[data-tour-open]').forEach((b) => b.addEventListener('click', open));
+        tour.querySelector('[data-tour-close]')?.addEventListener('click', close);
+        tour.querySelector('[data-tour-next]')?.addEventListener('click', () => { stop(); next(); });
+        tour.querySelector('[data-tour-prev]')?.addEventListener('click', () => { stop(); go(idx - 1); });
+        tour.querySelector('[data-tour-play]')?.addEventListener('click', toggle);
+        chips.forEach((c) => c.addEventListener('click', () => { stop(); go(parseInt(c.dataset.go)); }));
+        segs.forEach((f, i) => f.parentElement.addEventListener('click', () => { stop(); go(i); }));
+
+        document.addEventListener('keydown', (e) => {
+          if (!tour.classList.contains('is-open')) return;
+          if (e.key === 'Escape') close();
+          if (e.key === 'ArrowRight') { stop(); next(); }
+          if (e.key === 'ArrowLeft') { stop(); go(idx - 1); }
+          if (e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+        // swipe
+        let x0 = null;
+        tour.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+        tour.addEventListener('touchend', (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 50) { stop(); dx < 0 ? next() : go(idx - 1); }
+          x0 = null;
+        });
+        // parallax con el puntero
+        tour.addEventListener('pointermove', (e) => {
+          if (!tour.classList.contains('is-open')) return;
+          const r = tour.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+          const s = slides[idx]; if (!s) return;
+          const bg = s.querySelector('.tour__bg'), ct = s.querySelector('.tour__content');
+          if (bg) bg.style.transform = 'translate(' + (px * -20) + 'px,' + (py * -14) + 'px)';
+          if (ct) ct.style.transform = 'translate(' + (px * 16) + 'px,' + (py * 9) + 'px)';
+        });
+        render();
+      }
+
+      // -------- Acordeón (admisiones / FAQ) --------
+      function initAccordion() {
+        document.querySelectorAll('.acc__item').forEach((item) => {
+          const head = item.querySelector('.acc__head');
+          const body = item.querySelector('.acc__body');
+          if (!head || !body) return;
+          head.addEventListener('click', () => {
+            const open = item.classList.toggle('is-open');
+            body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+          });
+        });
+      }
+
+      // -------- Formulario -> WhatsApp (sitio estático, sin backend) --------
+      function initForm() {
+        document.querySelectorAll('form[data-wa-form]').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = form.dataset.waPhone || '5215561155122';
+            const data = new FormData(form);
+            const lines = [];
+            for (const [k, v] of data.entries()) { if (v) lines.push(`${k}: ${v}`); }
+            const msg = encodeURIComponent('Hola, me interesa información del Grupo Cultural Albatros.\n\n' + lines.join('\n'));
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+            form.reset();
+          });
+        });
+      }
+
+      // -------- Secuencia de frames por scroll (video full-screen) --------
+      function initSeq() {
+        document.querySelectorAll('[data-seq]').forEach((section) => {
+          const canvas = section.querySelector('.seq__canvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const base = section.dataset.seqBase, ext = section.dataset.seqExt || '.webp';
+          const count = parseInt(section.dataset.seqCount) || 0, pad = parseInt(section.dataset.seqPad || '3');
+          const fit = section.dataset.seqFit || 'cover';
+          if (!count) return;
+          const panels = Array.from(section.querySelectorAll('.seq__panel'));
+          const bar = section.querySelector('.seq__progress span');
+          const hint = section.querySelector('.seq__hint');
+          const loader = section.querySelector('.seq__loader');
+          const imgs = new Array(count); let cur = -1, ticking = false, ready = false, done = 0;
+          const srcOf = (i) => base + String(i).padStart(pad, '0') + ext;
+
+          function drawImg(img) {
+            if (!img || !img.complete || !img.naturalWidth) return false;
+            const cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+              canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            const s = (fit === 'contain' ? Math.min : Math.max)(cw / img.naturalWidth, ch / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+            ctx.clearRect(0, 0, cw, ch); ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh); return true;
+          }
+          function show(i) {
+            i = Math.min(count - 1, Math.max(0, i));
+            if (imgs[i] && drawImg(imgs[i])) { cur = i; return; }
+            for (let d = 1; d < count; d++) { if (imgs[i - d] && drawImg(imgs[i - d])) { cur = i; return; } if (imgs[i + d] && drawImg(imgs[i + d])) { cur = i; return; } }
+          }
+          function progress() { const r = section.getBoundingClientRect(); const sc = section.offsetHeight - window.innerHeight; return Math.min(Math.max(-r.top / (sc || 1), 0), 1); }
+          function render() {
+            const p = progress(); show(Math.round(p * (count - 1)));
+            if (bar) bar.style.width = (p * 100) + '%';
+            if (hint) hint.classList.toggle('is-hidden', p > 0.03);
+            panels.forEach((pn) => { const at = parseFloat(pn.dataset.at || '0'), span = parseFloat(pn.dataset.span || '0.12'); pn.classList.toggle('is-on', Math.abs(p - at) < span); });
+          }
+          const tick = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { render(); ticking = false; }); };
+
+          let started = false;
+          function startLoad() {
+            if (started) return; started = true;
+            for (let i = 0; i < count; i++) {
+              const im = new Image(); im.decoding = 'async';
+              im.onload = () => {
+                done++;
+                if (!ready) { ready = true; render(); }
+                if (done >= Math.min(count, 6) && loader) loader.classList.add('is-done');
+                if (cur >= 0 && Math.abs(i - cur) <= 1) render();
+              };
+              im.src = srcOf(i); imgs[i] = im;
+            }
+          }
+          // precarga perezosa: solo cuando la sección está cerca del viewport
+          new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) startLoad(); }), { rootMargin: '250% 0px' }).observe(section);
+          window.addEventListener('scroll', tick, { passive: true });
+          window.addEventListener('resize', tick, { passive: true });
+          render();
+        });
+      }
+
+      // -------- FX del héroe: constelación interactiva + albatros que planea --------
+      function initHeroFx() {
+        const hero = document.querySelector('.hero');
+        if (!hero || hero.dataset.fx) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        hero.dataset.fx = '1';
+
+        // Constelación interactiva (telaraña reactiva al ratón) — se dibuja primero, queda detrás
+        const canvas = document.createElement('canvas');
+        canvas.className = 'fx-constellation';
+        hero.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        // Albatros que sobrevuela la telaraña (sprite) — encima del canvas
+        const bird = document.createElement('div');
+        bird.className = 'fx-albatross';
+        hero.appendChild(bird);
+        // varía altura / escala / cabeceo en cada pasada para un vuelo orgánico
+        const fr = (a, b) => a + Math.random() * (b - a);
+        const randBird = () => {
+          bird.style.setProperty('--fly-y', fr(5, 33).toFixed(1) + 'vh');
+          bird.style.setProperty('--fly-bob', fr(-1.5, 5).toFixed(1) + 'vh');
+          bird.style.setProperty('--fly-sc', fr(0.58, 0.92).toFixed(2));
+        };
+        randBird();
+        bird.style.animationDuration = fr(13, 18).toFixed(1) + 's, 1.5s';
+        bird.addEventListener('animationiteration', (e) => { if (e.animationName === 'fly') randBird(); });
+        const COLORS = ['99,160,235', '156,198,255', '232,181,74'];
+        let w = 0, h = 0, pts = [], raf = 0, mx = 0.5, my = 0.5, cx = -9999, cy = -9999, alive = false;
+        const CONN2 = 23000, RAD = 205;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = hero.clientWidth; h = hero.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = Math.max(40, Math.min(120, Math.round((w * h) / 12000)));
+          pts = Array.from({ length: n }, (_, i) => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.24, vy: (Math.random() - 0.5) * 0.24,
+            z: 0.45 + Math.random() * 0.55, c: COLORS[i % 6 === 0 ? 2 : i % 2],
+          }));
+        }
+        function step() {
+          if (!alive) return;
+          ctx.clearRect(0, 0, w, h);
+          const ox = (mx - 0.5) * 64, oy = (my - 0.5) * 64, n = pts.length;
+          const X = new Float32Array(n), Y = new Float32Array(n), L = new Float32Array(n);
+          for (let i = 0; i < n; i++) {
+            const p = pts[i]; p.x += p.vx; p.y += p.vy;
+            if (p.x < 0) p.x += w; if (p.x > w) p.x -= w; if (p.y < 0) p.y += h; if (p.y > h) p.y -= h;
+            let px = p.x + ox * p.z, py = p.y + oy * p.z;
+            const ex = px - cx, ey = py - cy, dist = Math.sqrt(ex * ex + ey * ey);
+            if (dist < RAD) { const f = 1 - dist / RAD; px += (ex / (dist || 1)) * f * f * 54; py += (ey / (dist || 1)) * f * f * 54; L[i] = f; }
+            X[i] = px; Y[i] = py;
+          }
+          for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+              const dx = X[i] - X[j], dy = Y[i] - Y[j], d2 = dx * dx + dy * dy;
+              if (d2 < CONN2) {
+                const lit = L[i] > L[j] ? L[i] : L[j];
+                const a = (1 - d2 / CONN2) * (0.5 + 0.5 * lit) * Math.min(pts[i].z, pts[j].z);
+                ctx.strokeStyle = 'rgba(' + pts[i].c + ',' + a.toFixed(3) + ')';
+                ctx.lineWidth = 0.8 + lit * 1.3;
+                ctx.beginPath(); ctx.moveTo(X[i], Y[i]); ctx.lineTo(X[j], Y[j]); ctx.stroke();
+              }
+            }
+          }
+          if (cx > -9000) {
+            for (let i = 0; i < n; i++) if (L[i] > 0.02) {
+              ctx.strokeStyle = 'rgba(156,198,255,' + (L[i] * 0.7).toFixed(3) + ')';
+              ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(X[i], Y[i]); ctx.stroke();
+            }
+          }
+          for (let i = 0; i < n; i++) {
+            const z = pts[i].z;
+            ctx.fillStyle = 'rgba(' + pts[i].c + ',' + ((0.6 + 0.4 * L[i]) * z).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(X[i], Y[i], z * (1.9 + L[i] * 2.4), 0, 6.283); ctx.fill();
+          }
+          if (cx > -9000) {
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 95);
+            g.addColorStop(0, 'rgba(156,198,255,.2)'); g.addColorStop(1, 'rgba(156,198,255,0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 95, 0, 6.283); ctx.fill();
+          }
+          raf = requestAnimationFrame(step);
+        }
+        const start = () => { if (!alive) { alive = true; raf = requestAnimationFrame(step); } };
+        const stop = () => { alive = false; cancelAnimationFrame(raf); };
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height;
+          cx = e.clientX - r.left; cy = e.clientY - r.top;
+        });
+        hero.addEventListener('pointerleave', () => { cx = -9999; cy = -9999; });
+        window.addEventListener('resize', resize, { passive: true });
+        const io = new IntersectionObserver((es) => es.forEach((en) => (en.isIntersecting ? start() : stop())));
+        resize(); io.observe(hero); start();
+      }
+
+      // -------- Panel Revólver (rueda radial que gira con scroll) --------
+      function initRevolver() {
+        const getLang = () => { try { return localStorage.getItem(LANG_KEY) || 'es'; } catch (e) { return 'es'; } };
+        document.querySelectorAll('[data-revolver]').forEach((section) => {
+          const spokes = Array.from(section.querySelectorAll('.rev-spoke'));
+          const bgs = Array.from(section.querySelectorAll('.rev-bg'));
+          const n = spokes.length;
+          if (n < 2) return;
+          const step = 360 / n;
+          let data = [];
+          try { data = JSON.parse(section.querySelector('[data-rev-json]').textContent); } catch (e) {}
+          const q = (s) => section.querySelector(s);
+          const elEye = q('.rev-eyebrow'), elDot = q('.rev-eyebrow-dot'), elTitle = q('.rev-title');
+          const elMsg = q('.rev-message'), elTopics = q('.rev-topics'), elSub = q('.rev-subline');
+          const elRuleA = q('.rev-rule__a'), elStar = q('.rev-rule__star'), elAnim = q('[data-rev-anim]');
+          const bar = q('.rev-progress__bar');
+          let R = 220, last = -1, ticking = false;
+          const calcR = () => { R = Math.max(160, Math.min(300, window.innerWidth * 0.22)); };
+
+          function updateContent(active) {
+            const d = data[active]; if (!d) return;
+            const L = getLang();
+            elEye.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+            elEye.style.color = d.accent; elDot.style.background = d.accent; elRuleA.style.background = d.accent;
+            if (elStar) elStar.style.color = d.accent;
+            const set = (el, bi) => { if (!el || !bi) return; el.textContent = bi[L] || bi.es; el.dataset.es = bi.es; el.dataset.en = bi.en; };
+            set(elTitle, d.title); set(elMsg, d.message); set(elSub, d.sub);
+            elTopics.innerHTML = '';
+            (d.topics || []).forEach((t) => {
+              const c = document.createElement('span'); c.className = 'rev-chip';
+              c.textContent = t[L] || t.es; c.dataset.es = t.es; c.dataset.en = t.en; elTopics.appendChild(c);
+            });
+            if (elAnim) { elAnim.classList.remove('run'); void elAnim.offsetWidth; elAnim.classList.add('run'); }
+          }
+
+          function render(pos) {
+            const rotation = -pos * step;
+            const active = ((Math.round(pos) % n) + n) % n;
+            spokes.forEach((sp, i) => {
+              const ang = i * step + rotation;
+              sp.style.transform = 'rotate(' + ang + 'deg) translateX(' + R + 'px)';
+              const inner = sp.querySelector('.rev-spoke__inner');
+              if (inner) inner.style.transform = 'rotate(' + (-ang) + 'deg)';
+              sp.classList.toggle('is-active', i === active);
+            });
+            if (active !== last) {
+              bgs.forEach((b, i) => b.classList.toggle('is-active', i === active));
+              updateContent(active); last = active;
+            }
+            if (bar) bar.style.width = (pos / (n - 1)) * 100 + '%';
+          }
+
+          function onScroll() {
+            const rect = section.getBoundingClientRect();
+            const scrollable = section.offsetHeight - window.innerHeight;
+            const p = Math.min(Math.max(-rect.top / (scrollable || 1), 0), 1);
+            render(p * (n - 1));
+          }
+          const tick = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); };
+          function goTo(i) {
+            i = ((i % n) + n) % n;
+            const scrollable = section.offsetHeight - window.innerHeight;
+            window.scrollTo({ top: section.offsetTop + (i / (n - 1)) * scrollable, behavior: 'smooth' });
+          }
+
+          calcR();
+          section.querySelectorAll('.rev-pick').forEach((b) => b.addEventListener('click', () => goTo(parseInt(b.dataset.go))));
+          const up = q('[data-rev-up]'); if (up) up.addEventListener('click', () => goTo(last - 1));
+          const dn = q('[data-rev-down]'); if (dn) dn.addEventListener('click', () => goTo(last + 1));
+          document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { if (last >= 0) setTimeout(() => updateContent(last), 0); }));
+          document.addEventListener('keydown', (e) => {
+            const r = section.getBoundingClientRect();
+            if (!(r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5)) return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); goTo(last + 1); }
+            else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(last - 1); }
+          });
+          window.addEventListener('scroll', tick, { passive: true });
+          window.addEventListener('resize', () => { calcR(); onScroll(); }, { passive: true });
+          onScroll();
+        });
+      }
+
+      function initUI() {
+        initLang(); initNav(); initReveal(); initCounters();
+        initGallery(); initVideos(); initScrollVideo(); initTour();
+        initAccordion(); initForm(); initRevolver(); initHeroFx(); initSeq();
+      }
+
+      document.addEventListener('astro:page-load', initUI);
+    </script>
+
+    <style is:global>
+      .skip{position:fixed;left:-9999px;top:10px;z-index:300;padding:10px 16px;background:#fff;color:#06122c;border-radius:10px;font-weight:700}
+      .skip:focus{left:14px}
+      .tour__play .ico-pause{display:none}
+      .tour__play.is-playing .ico-play{display:none}
+      .tour__play.is-playing .ico-pause{display:inline}
+      .footer__col a svg{display:inline;vertical-align:-2px;margin-right:6px;color:var(--c-sky)}
+      /* FX héroe: constelación + albatros */
+      .fx-constellation{position:absolute;inset:0;z-index:-1;pointer-events:none}
+      .fx-albatross{position:absolute;z-index:-1;width:150px;height:85px;top:0;left:0;opacity:0;pointer-events:none;
+        --fly-y:14vh;--fly-bob:3vh;--fly-sc:.8;
+        background:url(/img/bird/fly-sprite.webp) 0 0/3600px 85px no-repeat;
+        filter:drop-shadow(0 8px 15px rgba(0,0,0,.3));
+        animation:fly 15s linear infinite, flap 1.5s steps(24) infinite;
+        will-change:transform,background-position,opacity}
+      /* vuelo recto izq→der, atenuado; altura/escala/cabeceo varían por pasada (JS) */
+      @keyframes fly{
+        0%{opacity:0;transform:translate(-20vw,var(--fly-y)) scale(var(--fly-sc))}
+        13%{opacity:.46}
+        50%{transform:translate(50vw,calc(var(--fly-y) - var(--fly-bob))) scale(var(--fly-sc))}
+        87%{opacity:.46}
+        100%{opacity:0;transform:translate(120vw,var(--fly-y)) scale(var(--fly-sc))}}
+      @keyframes flap{from{background-position:0 0}to{background-position:-3600px 0}}
+      @media (prefers-reduced-motion:reduce){.fx-albatross{display:none}}
+      /* Tour: progreso segmentado + tira de miniaturas */
+      .tour__segs{position:absolute;top:0;left:0;right:0;display:flex;gap:5px;padding:13px clamp(20px,4vw,42px);z-index:4}
+      .tour__seg{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;cursor:pointer}
+      .tour__seg__fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f7ce0,#e11d2a)}
+      .tour__rail{position:absolute;left:clamp(20px,7vw,96px);bottom:28px;display:flex;gap:10px;z-index:4;max-width:min(56vw,540px);overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+      .tour__rail::-webkit-scrollbar{display:none}
+      .tour__chip{display:flex;flex-direction:column;gap:6px;width:74px;flex:none;background:none;border:none;cursor:pointer;opacity:.5;transition:opacity .3s}
+      .tour__chip.is-active{opacity:1}
+      .tour__chip__img{height:44px;border-radius:9px;background-size:cover;background-position:center;border:1px solid rgba(150,195,255,.18);transition:.3s}
+      .tour__chip.is-active .tour__chip__img{border-color:#9cc6ff;box-shadow:0 0 0 1px #9cc6ff,0 8px 22px -8px rgba(63,124,224,.7)}
+      .tour__chip__label{font-size:9px;font-weight:800;letter-spacing:.06em;color:#c4d4f0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74px}
+      @media (max-width:640px){.tour__chip__label{display:none}.tour__rail{bottom:92px;max-width:86vw}}
+    </style>
+  </body>
+</html>

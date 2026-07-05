@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Logros y Noticias"
+  description="Las últimas noticias, eventos y logros del Grupo Cultural Albatros: la historia viva de nuestra comunidad educativa en Zumpango."
+  active="/noticias"
+>
+  <link rel="stylesheet" href="/news.css" />
+
+  <section class="section">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow eyebrow--center">
+          <span data-en="News &amp; Achievements">Logros y Noticias</span>
+        </span>
+        <h1 class="title title--xl">
+          <span data-en="What's new at Albatros">Lo nuevo en Albatros</span>
+        </h1>
+        <p class="lead muted mt-1" style="max-width:680px;margin-inline:auto">
+          <span data-en="Events, achievements and stories from our community — updated by the school.">
+            Eventos, logros e historias de nuestra comunidad — actualizado por el colegio.
+          </span>
+        </p>
+      </div>
+
+      <!-- Filtros por categoría -->
+      <div class="gallery__filters mt-3 reveal" id="newsFilters" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <button class="filter is-active" data-cat="all"><span data-en="All">Todo</span></button>
+        <button class="filter" data-cat="noticia"><span data-en="News">Noticias</span></button>
+        <button class="filter" data-cat="logro"><span data-en="Achievements">Logros</span></button>
+        <button class="filter" data-cat="evento"><span data-en="Events">Eventos</span></button>
+      </div>
+
+      <!-- Estados -->
+      <p id="newsLoading" class="muted center mt-3">Cargando publicaciones…</p>
+      <p id="newsEmpty" class="muted center mt-3" hidden>Aún no hay publicaciones. ¡Vuelve pronto!</p>
+      <p id="newsError" class="muted center mt-3" hidden style="color:var(--c-gold)"></p>
+
+      <!-- Lista -->
+      <div class="news-list mt-3" id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- Modal de lectura -->
+  <div class="news-modal" id="newsModal" aria-hidden="true">
+    <div class="news-modal__inner">
+      <button class="news-modal__close" id="newsModalClose" aria-label="Cerrar">✕</button>
+      <div class="news-modal__head">
+        <span class="news-card__cat" id="newsModalCat"></span>
+        <span class="news-card__date" id="newsModalDate"></span>
+      </div>
+      <h2 class="title" id="newsModalTitle" style="margin:0 4px 14px"></h2>
+      <div id="newsModalStage"></div>
+    </div>
+  </div>
+
+  <script is:inline type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import { getFirestore, collection, query, where, orderBy, getDocs }
+      from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+    import { firebaseConfig, NEWS_COLLECTION } from '/firebase-config.js';
+    import { buildPost, buildCard, fmtDate, CATEGORIES } from '/news-render.js';
+
+    const $ = (id) => document.getElementById(id);
+    const listEl = $('newsList'), loadEl = $('newsLoading'), emptyEl = $('newsEmpty'), errEl = $('newsError');
+
+    let posts = [];
+
+    function renderList(cat) {
+      listEl.innerHTML = '';
+      const items = cat && cat !== 'all' ? posts.filter((p) => (p.category || 'noticia') === cat) : posts;
+      if (!items.length) { emptyEl.hidden = false; return; }
+      emptyEl.hidden = true;
+      items.forEach((p) => {
+        const card = buildCard(p, p.id);
+        card.addEventListener('click', () => openModal(p));
+        listEl.appendChild(card);
+      });
+    }
+
+    // Modal
+    const modal = $('newsModal');
+    function openModal(p) {
+      $('newsModalCat').textContent = CATEGORIES[p.category] || 'Noticia';
+      $('newsModalDate').textContent = fmtDate(p.publishedAt || p.createdAt);
+      $('newsModalTitle').textContent = p.title || '';
+      const stage = $('newsModalStage'); stage.innerHTML = '';
+      stage.appendChild(buildPost(p));
+      modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    $('newsModalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+
+    // Filtros
+    document.querySelectorAll('#newsFilters .filter').forEach((f) => {
+      f.addEventListener('click', () => {
+        document.querySelectorAll('#newsFilters .filter').forEach((x) => x.classList.remove('is-active'));
+        f.classList.add('is-active');
+        renderList(f.dataset.cat);
+      });
+    });
+
+    // Carga
+    async function load() {
+      if (firebaseConfig.apiKey === 'PEGA_TU_API_KEY') {
+        loadEl.hidden = true; errEl.hidden = false;
+        errEl.textContent = 'Configura Firebase en /firebase-config.js para mostrar las publicaciones.';
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const q = query(collection(db, NEWS_COLLECTION), where('status', '==', 'published'), orderBy('publishedAt', 'desc'));
+        const snap = await getDocs(q);
+        posts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        loadEl.hidden = true;
+        renderList('all');
+      } catch (err) {
+        console.error(err);
+        loadEl.hidden = true; errEl.hidden = false;
+        errEl.textContent = 'No se pudieron cargar las publicaciones. ' + (err?.message || '');
+      }
+    }
+    load();
+  </script>
+</Layout>

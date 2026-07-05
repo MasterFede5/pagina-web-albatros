@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { niveles, ui } from '../data/site';
+
+// Imágenes sugeridas por nivel (rutas existentes en /public/img)
+const imgs: Record<string, string> = {
+  preescolar: '/img/alumno_25.jpg',
+  primaria: '/img/conocimiento_002.jpg',
+  secundaria: '/img/tecno_arq_3.jpg',
+};
+---
+<Layout
+  active="/niveles"
+  title="Niveles Educativos"
+  description="De Preescolar a Secundaria en el Grupo Cultural Albatros: acompañamos cada etapa con inglés Cambridge & Oxford, robótica, deporte y formación integral."
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/familia_005.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="graduation" size={15} /> <span data-en="Educational levels">Niveles educativos</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="One path,">Un mismo camino,</span>{' '}
+          <span class="gradient-text" data-en="every stage of growth.">cada etapa de su crecimiento.</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en="We accompany every stage">Acompañamos cada etapa</b>
+          <span data-en=" — from the first steps in Preschool to a Secondary education with a professional outlook, with the same passion for teaching."> — desde los primeros pasos en Preescolar hasta una Secundaria con visión profesional, con la misma pasión por enseñar.</span>
+        </p>
+        <div class="hero__cta btn-row reveal" data-delay="3">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="#preescolar"><Icon name="compass" size={18} /><span data-en="Explore the levels">Explorar los niveles</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NIVELES ===================== -->
+  {niveles.map((n, i) => (
+    <section class="section" id={n.id}>
+      <div class="container">
+        <div class={`split${i % 2 === 1 ? ' split--reverse' : ''}`}>
+          <div class="split__media reveal">
+            <img src={imgs[n.id]} alt={n.name.es} loading="lazy" />
+          </div>
+          <div class="reveal" data-delay="1">
+            <span class="chip" style={`border-color:${n.color}66;color:#fff`} data-en={n.age.en}>{n.age.es}</span>
+            <h2 class="title" style="margin-top:16px" data-en={n.name.en}>{n.name.es}</h2>
+            <p class="lead mt-1" data-en={n.desc.en}>{n.desc.es}</p>
+            <ul>
+              {n.features.map((f) => (
+                <li><Icon name="check" size={21} /> <span data-en={f.en}>{f.es}</span></li>
+              ))}
+            </ul>
+            <div class="campus__row" style="margin-top:22px">
+              <Icon name="building" size={18} />
+              <span><b data-en="Available at: ">Disponible en: </b><span data-en={n.campus.en}>{n.campus.es}</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Admissions open">Inscripciones abiertas</span></span>
+        <h2 class="title"><span data-en="Find the right level for">Encuentra el nivel ideal para</span> <span class="gradient-text" data-en="your child">tu hijo</span></h2>
+        <p class="lead center" data-en="Book a visit, meet our team and discover how we accompany every stage of your children's growth.">Agenda una visita, conoce a nuestro equipo y descubre cómo acompañamos cada etapa del crecimiento de tus hijos.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

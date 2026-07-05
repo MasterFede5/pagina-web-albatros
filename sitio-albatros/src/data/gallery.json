@@ -1,0 +1,536 @@
+{
+  "categories": [
+    {
+      "id": "tecno",
+      "es": "Plantel Tecno",
+      "en": "Tecno Campus",
+      "count": 32
+    },
+    {
+      "id": "albatros",
+      "es": "Plantel Albatros",
+      "en": "Albatros Campus",
+      "count": 17
+    },
+    {
+      "id": "natacion",
+      "es": "Torneo de Natación",
+      "en": "Swim Meet",
+      "count": 15
+    },
+    {
+      "id": "sanpatricio",
+      "es": "Saint Patrick's Day",
+      "en": "Saint Patrick's Day",
+      "count": 11
+    },
+    {
+      "id": "familia",
+      "es": "La Familia",
+      "en": "The Family",
+      "count": 26
+    },
+    {
+      "id": "conocimiento",
+      "es": "Espacio del Conocimiento",
+      "en": "Knowledge Space",
+      "count": 15
+    },
+    {
+      "id": "comunidad",
+      "es": "Nuestra Comunidad",
+      "en": "Our Community",
+      "count": 6
+    }
+  ],
+  "items": [
+    {
+      "src": "/img/album2_19.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album2_20.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_001.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_002.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_003.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_004.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_005.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_006.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_007.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_008.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_009.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_010.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/album8_011.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/alumno_25.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/alumno_35.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/alumno_39.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/alumno_43.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/conocimiento_001.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/conocimiento_002.jpg",
+      "cat": "conocimiento"
+    },
+    {
+      "src": "/img/familia_001.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_002.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_003.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_004.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_005.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_006.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_008.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_009.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_010.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_011.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_012.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_013.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_014.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_015.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_016.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_017.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_018.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_019.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_020.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_021.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_024.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_025.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_026.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_027.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_028.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/familia_029.jpg",
+      "cat": "familia"
+    },
+    {
+      "src": "/img/natacion_01.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_02.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_03.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_04.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_05.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_06.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_07.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_08.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_09.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_10.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_11.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_12.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_13.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_14.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/natacion_15.jpg",
+      "cat": "natacion"
+    },
+    {
+      "src": "/img/orgullo-liam.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/orgullo-yasmara.jpg",
+      "cat": "comunidad"
+    },
+    {
+      "src": "/img/plantel_albatros_1.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_2.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_3.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_4.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_5.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_6.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_7.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_8.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_9.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_10.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_11.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_12.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_13.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_14.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_15.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_16.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_albatros_17.jpg",
+      "cat": "albatros"
+    },
+    {
+      "src": "/img/plantel_tecno_1.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_2.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_3.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_4.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_5.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_6.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_7.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_8.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_9.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_10.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_11.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_12.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_13.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_14.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_15.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/plantel_tecno_16.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/sanpatricio_01.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_02.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_03.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_04.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_05.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_06.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_07.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_08.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_09.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_10.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/sanpatricio_11.jpg",
+      "cat": "sanpatricio"
+    },
+    {
+      "src": "/img/tecno_arq_1.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_2.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_3.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_4.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_5.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_6.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_7.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_8.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_9.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_10.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_11.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_12.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_13.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_14.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_15.jpg",
+      "cat": "tecno"
+    },
+    {
+      "src": "/img/tecno_arq_16.jpg",
+      "cat": "tecno"
+    }
+  ]
+}

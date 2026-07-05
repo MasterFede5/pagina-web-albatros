@@ -1,0 +1,593 @@
+---
+// Panel de control de Noticias — ruta oculta, protegida con Firebase Auth.
+// Página autónoma (sin nav/footer del sitio) para una herramienta limpia.
+import '../../styles/global.css';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel de Noticias · Albatros</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+  <link rel="stylesheet" href="/news.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body{min-height:100vh}
+    .wrap{width:min(100% - 32px,1280px);margin-inline:auto;padding:24px 0 80px}
+    .topbar{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+    .topbar h1{font-family:var(--font-display);font-size:20px;color:#fff}
+    .topbar .who{margin-left:auto;color:var(--ink-mute);font-size:13px}
+    .chipbtn{padding:8px 14px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--glass);color:var(--ink);font-weight:700;font-size:13px}
+    .chipbtn:hover{border-color:var(--c-blue-light)}
+    .chipbtn--red{background:linear-gradient(90deg,var(--c-red),var(--c-red-deep));border:none;color:#fff}
+    .chipbtn--go{background:linear-gradient(90deg,var(--c-blue),var(--c-blue-bright));border:none;color:#fff}
+
+    /* Login */
+    .login{max-width:380px;margin:12vh auto;background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow)}
+    .login h2{font-family:var(--font-display);color:#fff;margin-bottom:6px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+    .field label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+    .field input,.field textarea,.field select{
+      background:var(--navy-800);border:1px solid var(--line);border-radius:var(--r-sm);
+      color:var(--ink);padding:11px 13px;font-family:inherit;font-size:14px;width:100%}
+    .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--c-blue-light)}
+    .err{color:var(--c-gold);font-size:13px;margin-top:10px;min-height:18px}
+
+    /* Layout panel */
+    .admin-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+    @media (max-width:980px){.admin-grid{grid-template-columns:1fr}}
+    .pane{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm)}
+    .pane + .pane{margin-top:20px}
+    .pane h3{font-family:var(--font-display);color:#fff;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .sticky{position:sticky;top:16px}
+
+    /* selectores rápidos */
+    .opts{display:flex;flex-wrap:wrap;gap:8px}
+    .opt{padding:7px 13px;border-radius:var(--r-full);border:1px solid var(--line);background:var(--navy-800);color:var(--ink-soft);font-size:13px;font-weight:700}
+    .opt.is-on{border-color:var(--c-blue-light);color:#fff;background:rgba(63,124,224,.18)}
+    .swatch{width:30px;height:30px;border-radius:9px;border:2px solid transparent;cursor:pointer}
+    .swatch.is-on{border-color:#fff;box-shadow:0 0 0 2px var(--navy-900),0 0 0 4px var(--c-blue-light)}
+
+    /* editor de celdas */
+    .cellgrid{display:grid;gap:10px;margin-top:10px}
+    .cell{min-height:128px;border-radius:var(--r-sm);border:1.5px dashed var(--line-strong);
+      background:var(--navy-800);display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:8px;color:var(--ink-mute);font-size:12px;font-weight:700;padding:8px;text-align:center;overflow:hidden;position:relative}
+    .cell--filled{border-style:solid;border-color:var(--line-strong);color:var(--ink);background:linear-gradient(180deg,rgba(24,46,92,.6),rgba(11,22,52,.5));align-items:stretch;justify-content:flex-start}
+    .cell.is-sel{border-color:var(--c-blue-light);box-shadow:var(--glow-blue)}
+    .cell__type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-sky)}
+    .cell__add{font-size:22px;line-height:1}
+    .cell__choose{display:flex;flex-direction:column;gap:7px;width:100%;align-items:center}
+    .cell__choose .mini{width:90%;text-align:center}
+    .cell__head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+    .cell__del{background:transparent;border:none;color:var(--ink-mute);font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+    .cell__del:hover{color:var(--c-red)}
+    .cell__ta{flex:1;width:100%;min-height:74px;background:transparent;border:none;color:var(--ink);
+      font-family:inherit;line-height:1.4;resize:none;outline:none}
+    .cell__ta::placeholder{color:var(--ink-mute)}
+    .cell__url{width:100%;background:var(--navy-900);border:1px solid var(--line);border-radius:8px;
+      color:var(--ink);padding:8px 10px;font-family:inherit;font-size:12px;margin-top:auto}
+    .cell__url:focus{outline:none;border-color:var(--c-blue-light)}
+    .cell__thumb{width:100%;max-height:78px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+
+    .details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+    .details__h{font-size:13px;color:#fff;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+    .preview-wrap{margin-top:6px}
+    .muted-s{color:var(--ink-mute);font-size:12px}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--glass-strong);
+      border:1px solid var(--line-strong);color:#fff;padding:12px 20px;border-radius:var(--r-full);
+      box-shadow:var(--shadow);font-weight:700;font-size:14px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:300}
+    .toast.is-on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+    .postrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .postrow:last-child{border-bottom:none}
+    .postrow__t{flex:1;min-width:0}
+    .postrow__t b{color:#fff;font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .postrow__t span{font-size:11px;color:var(--ink-mute)}
+    .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:var(--r-full)}
+    .tag--pub{background:rgba(116,199,141,.2);color:#7cc089}
+    .tag--draft{background:rgba(232,181,74,.2);color:var(--c-gold)}
+    .mini{padding:5px 9px;font-size:12px;border-radius:8px;border:1px solid var(--line-strong);background:var(--navy-800);color:var(--ink)}
+    .mini:hover{border-color:var(--c-blue-light)}
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginView" class="login" hidden>
+    <h2>Panel de Noticias</h2>
+    <p class="muted-s">Acceso exclusivo del Grupo Cultural Albatros.</p>
+    <form id="loginForm">
+      <div class="field"><label>Correo</label><input type="email" id="email" required autocomplete="username" /></div>
+      <div class="field"><label>Contraseña</label><input type="password" id="password" required autocomplete="current-password" /></div>
+      <button class="chipbtn chipbtn--go" style="width:100%;margin-top:18px;padding:12px" type="submit">Entrar</button>
+      <p class="err" id="loginErr"></p>
+    </form>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panelView" class="wrap" hidden>
+    <div class="topbar">
+      <h1>📰 Panel de Noticias</h1>
+      <a class="chipbtn" href="/noticias" target="_blank">Ver web ↗</a>
+      <span class="who" id="whoami"></span>
+      <button class="chipbtn" id="logoutBtn">Salir</button>
+    </div>
+
+    <div class="admin-grid">
+      <!-- ===================== EDITOR ===================== -->
+      <div>
+        <div class="pane">
+          <h3>1 · Datos de la publicación</h3>
+          <div class="field"><label>Título</label><input id="fTitle" placeholder="Ej. Medalla internacional SIMOC 2025" /></div>
+          <div class="row2" style="margin-top:12px">
+            <div class="field"><label>Categoría</label>
+              <select id="fCategory">
+                <option value="noticia">Noticia</option>
+                <option value="logro">Logro</option>
+                <option value="evento">Evento</option>
+              </select>
+            </div>
+            <div class="field"><label>Portada (URL imagen)</label>
+              <input type="text" id="fCover" placeholder="/img/tecno_arq_1.jpg o https://…" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px"><label>Resumen corto</label>
+            <textarea id="fExcerpt" rows="2" placeholder="Una o dos líneas que aparecen en la tarjeta."></textarea>
+          </div>
+          <img id="coverPrev" alt="" style="margin-top:10px;border-radius:var(--r-sm);max-height:120px;display:none" />
+        </div>
+
+        <div class="pane">
+          <h3>2 · Diseño</h3>
+          <label class="muted-s">Fondo</label>
+          <div class="opts" id="bgOpts" style="margin:6px 0 14px"></div>
+          <label class="muted-s">Color de acento / texto destacado</label>
+          <div class="opts" id="accentOpts" style="margin:6px 0 0"></div>
+
+          <!-- Detalles del bloque seleccionado -->
+          <div class="details">
+            <p class="muted-s" id="detailsHint">Selecciona un recuadro de la cuadrícula para ajustar su letra, tamaño y posición.</p>
+            <div id="detailsBody" hidden>
+              <h4 class="details__h">Bloque seleccionado <span class="cell__type" id="iTypeLabel"></span></h4>
+
+              <div id="iTextBox">
+                <div class="row2" style="margin-top:12px">
+                  <div class="field"><label>Tamaño</label>
+                    <select id="iSize"><option value="s">Pequeño</option><option value="m">Mediano</option><option value="l">Grande</option><option value="xl">Título</option></select>
+                  </div>
+                  <div class="field"><label>Alineación</label>
+                    <select id="iAlign"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select>
+                  </div>
+                </div>
+                <div class="row2" style="margin-top:12px">
+                  <div class="field"><label>Peso</label>
+                    <select id="iWeight"><option value="normal">Normal</option><option value="bold">Negrita</option></select>
+                  </div>
+                  <div class="field"><label>Color</label><div class="opts" id="iColorOpts" style="margin-top:4px"></div></div>
+                </div>
+              </div>
+
+              <div id="iMediaBox" hidden>
+                <div class="row2" style="margin-top:12px">
+                  <div class="field"><label>Ajuste</label>
+                    <select id="iFit"><option value="cover">Llenar</option><option value="contain">Contener</option></select>
+                  </div>
+                  <div class="field"><label>Pie / descripción</label><input id="iCaption" /></div>
+                </div>
+              </div>
+
+              <div class="row2" style="margin-top:14px">
+                <div class="field"><label>Ancho (columnas)</label><input type="number" id="iCs" min="1" max="4" value="1" /></div>
+                <div class="field"><label>Alto (filas)</label><input type="number" id="iRs" min="1" max="6" value="1" /></div>
+              </div>
+              <button class="chipbtn chipbtn--red" id="iDelete" style="margin-top:14px">Eliminar bloque</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane">
+          <h3>3 · Cuadrícula</h3>
+          <div class="opts" id="tplOpts">
+            <button class="opt" data-cols="2" data-rows="2">2 × 2</button>
+            <button class="opt" data-cols="3" data-rows="3">3 × 3</button>
+            <button class="opt" data-cols="3" data-rows="2">3 × 2</button>
+            <button class="opt" data-cols="2" data-rows="3">2 × 3</button>
+          </div>
+          <div class="row2" style="margin-top:12px">
+            <div class="field"><label>Columnas</label><input type="number" id="fCols" min="1" max="4" value="2" /></div>
+            <div class="field"><label>Filas</label><input type="number" id="fRows" min="1" max="6" value="2" /></div>
+          </div>
+          <p class="muted-s" style="margin-top:12px">Escribe directamente en cada recuadro. En los vacíos elige qué agregar; para imagen o video pega una URL (puedes usar fotos del sitio: <b>/img/…</b>).</p>
+          <div class="cellgrid" id="cellGrid"></div>
+        </div>
+      </div>
+
+      <!-- ===================== LATERAL ===================== -->
+      <div class="sticky">
+        <div class="pane">
+          <h3>Acciones</h3>
+          <div class="opts">
+            <button class="chipbtn chipbtn--go" id="publishBtn">Publicar</button>
+            <button class="chipbtn" id="draftBtn">Guardar borrador</button>
+            <button class="chipbtn" id="newBtn">Nueva</button>
+          </div>
+          <p class="muted-s" id="editingState" style="margin-top:10px">Creando una publicación nueva.</p>
+        </div>
+
+        <div class="pane">
+          <h3>Vista previa</h3>
+          <div class="preview-wrap" id="preview"></div>
+        </div>
+
+        <div class="pane">
+          <h3>Publicaciones</h3>
+          <div id="postList"><p class="muted-s">Cargando…</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script is:inline type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut }
+      from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDocs, query, orderBy, serverTimestamp }
+      from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+    import { firebaseConfig, NEWS_COLLECTION } from '/firebase-config.js';
+    import { buildPost, THEMES, ACCENTS, SIZES, fmtDate, CATEGORIES } from '/news-render.js';
+
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('is-on'); setTimeout(() => t.classList.remove('is-on'), 2600); };
+
+    // Modo DEMO: si Firebase no está configurado, deja probar la interfaz
+    // localmente (sin guardar en la nube). Al pegar las claves, se desactiva.
+    const DEMO = firebaseConfig.apiKey === 'PEGA_TU_API_KEY';
+    let app, auth, db;
+
+    if (!DEMO) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      // ---------------------------------------------------------------- AUTH
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          $('loginView').hidden = true; $('panelView').hidden = false;
+          $('whoami').textContent = user.email;
+          loadPosts();
+        } else {
+          $('panelView').hidden = true; $('loginView').hidden = false;
+        }
+      });
+    } else {
+      // entra directo al panel en modo demo
+      $('loginView').hidden = true; $('panelView').hidden = false;
+      $('whoami').textContent = 'MODO DEMO (sin Firebase)';
+      loadPosts();
+      setTimeout(() => toast('Modo demo: configura Firebase para guardar y publicar'), 600);
+    }
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); $('loginErr').textContent = '';
+      try { await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value); }
+      catch (err) { $('loginErr').textContent = 'No se pudo entrar: ' + (err.code || err.message); }
+    });
+    $('logoutBtn').addEventListener('click', () => { if (DEMO) { location.reload(); return; } signOut(auth); });
+
+    // ---------------------------------------------------------------- ESTADO
+    let uid = 0;
+    const blank = () => ({
+      id: null, title: '', category: 'noticia', excerpt: '', cover: '',
+      layout: { cols: 2, rows: 2 },
+      theme: { bg: 'navy', accent: ACCENTS.blue, font: 'display' },
+      tiles: [],
+    });
+    let post = blank();
+    let selId = null;
+
+    // ---------------------------------------------------------------- SWATCHES estáticos
+    function renderBgOpts() {
+      const box = $('bgOpts'); box.innerHTML = '';
+      Object.entries(THEMES).forEach(([k, v]) => {
+        const b = document.createElement('button'); b.className = 'opt' + (post.theme.bg === k ? ' is-on' : '');
+        b.textContent = v.label; b.onclick = () => { post.theme.bg = k; renderBgOpts(); renderPreview(); };
+        box.appendChild(b);
+      });
+    }
+    function renderAccentOpts() {
+      const box = $('accentOpts'); box.innerHTML = '';
+      Object.values(ACCENTS).forEach((hex) => {
+        const b = document.createElement('button'); b.className = 'swatch' + (post.theme.accent === hex ? ' is-on' : '');
+        b.style.background = hex; b.onclick = () => { post.theme.accent = hex; renderAccentOpts(); renderPreview(); };
+        box.appendChild(b);
+      });
+    }
+
+    // ---------------------------------------------------------------- META inputs
+    $('fTitle').oninput = (e) => { post.title = e.target.value; };
+    $('fCategory').onchange = (e) => { post.category = e.target.value; };
+    $('fExcerpt').oninput = (e) => { post.excerpt = e.target.value; };
+    $('fCover').oninput = (e) => {
+      post.cover = e.target.value.trim();
+      const p = $('coverPrev');
+      if (post.cover) { p.src = post.cover; p.style.display = 'block'; } else p.style.display = 'none';
+    };
+
+    // ---------------------------------------------------------------- LAYOUT
+    function setLayout(cols, rows) {
+      post.layout.cols = Math.max(1, Math.min(4, cols));
+      post.layout.rows = Math.max(1, Math.min(6, rows));
+      $('fCols').value = post.layout.cols; $('fRows').value = post.layout.rows;
+      // recorta tiles fuera de rango
+      post.tiles = post.tiles.filter((t) => t.c <= post.layout.cols && t.r <= post.layout.rows);
+      post.tiles.forEach((t) => { t.cs = Math.min(t.cs, post.layout.cols - t.c + 1); t.rs = Math.min(t.rs, post.layout.rows - t.r + 1); });
+      renderTplOpts(); renderEditor(); renderPreview();
+    }
+    function renderTplOpts() {
+      document.querySelectorAll('#tplOpts .opt').forEach((b) => {
+        b.classList.toggle('is-on', +b.dataset.cols === post.layout.cols && +b.dataset.rows === post.layout.rows);
+        b.onclick = () => setLayout(+b.dataset.cols, +b.dataset.rows);
+      });
+    }
+    $('fCols').onchange = (e) => setLayout(+e.target.value, post.layout.rows);
+    $('fRows').onchange = (e) => setLayout(post.layout.cols, +e.target.value);
+
+    // ---------------------------------------------------------------- EDITOR DE CELDAS
+    function occupiedMap() {
+      const occ = {};
+      post.tiles.forEach((t) => {
+        for (let dr = 0; dr < t.rs; dr++) for (let dc = 0; dc < t.cs; dc++) occ[(t.r + dr) + ',' + (t.c + dc)] = t._id;
+      });
+      return occ;
+    }
+    function tileAt(r, c) { return post.tiles.find((t) => t.r === r && t.c === c); }
+
+    const TYPE_LABEL = { text: 'Texto', image: 'Imagen', video: 'Video' };
+
+    // pinta un textarea/elemento con el estilo del bloque (WYSIWYG en la celda)
+    function styleTextEl(el, t) {
+      el.style.textAlign = t.align || 'left';
+      el.style.fontSize = SIZES[t.size] || SIZES.m;
+      el.style.color = (!t.color || t.color === 'var(--ink)') ? 'var(--ink)'
+        : (t.color === 'var(--accent)' ? post.theme.accent : t.color);
+      el.style.fontWeight = t.weight === 'bold' ? '800' : '500';
+      el.style.fontFamily = (t.size === 'xl' || t.size === 'l') ? 'var(--font-display)' : 'inherit';
+    }
+
+    function renderEditor() {
+      const g = $('cellGrid');
+      g.style.gridTemplateColumns = 'repeat(' + post.layout.cols + ',1fr)';
+      g.innerHTML = '';
+      const occ = occupiedMap();
+      for (let r = 1; r <= post.layout.rows; r++) {
+        for (let c = 1; c <= post.layout.cols; c++) {
+          const anchor = tileAt(r, c);
+          const key = r + ',' + c;
+          if (anchor) {
+            g.appendChild(buildFilledCell(anchor, r, c));
+          } else if (occ[key]) {
+            continue; // celda cubierta por un bloque que abarca varias
+          } else {
+            g.appendChild(buildEmptyCell(r, c));
+          }
+        }
+      }
+    }
+
+    // celda vacía: botones para elegir qué agregar
+    function buildEmptyCell(r, c) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.style.gridColumn = '' + c; cell.style.gridRow = '' + r;
+      const choose = document.createElement('div'); choose.className = 'cell__choose';
+      [['text', '＋ Texto'], ['image', '＋ Imagen'], ['video', '＋ Video']].forEach(([type, label]) => {
+        const b = document.createElement('button'); b.className = 'mini'; b.textContent = label;
+        b.onclick = () => addTile(r, c, type);
+        choose.appendChild(b);
+      });
+      cell.appendChild(choose);
+      return cell;
+    }
+
+    // celda llena: editable en el sitio (texto directo / URL directa)
+    function buildFilledCell(t, r, c) {
+      const cell = document.createElement('div');
+      cell.className = 'cell cell--filled' + (t._id === selId ? ' is-sel' : '');
+      cell.dataset.tid = t._id;
+      cell.style.gridColumn = c + ' / span ' + t.cs;
+      cell.style.gridRow = r + ' / span ' + t.rs;
+
+      const head = document.createElement('div'); head.className = 'cell__head';
+      const lab = document.createElement('span'); lab.className = 'cell__type'; lab.textContent = TYPE_LABEL[t.type];
+      const del = document.createElement('button'); del.className = 'cell__del'; del.title = 'Eliminar'; del.textContent = '✕';
+      del.onclick = (e) => { e.stopPropagation(); deleteTile(t._id); };
+      head.append(lab, del);
+      cell.appendChild(head);
+
+      if (t.type === 'text') {
+        const ta = document.createElement('textarea');
+        ta.className = 'cell__ta'; ta.placeholder = 'Escribe aquí…'; ta.value = t.text || '';
+        styleTextEl(ta, t);
+        ta.oninput = (e) => { t.text = e.target.value; renderPreview(); };
+        ta.onfocus = () => selectTile(t._id);
+        cell.appendChild(ta);
+      } else {
+        if (t.url) {
+          const thumb = document.createElement(t.type === 'video' ? 'video' : 'img');
+          thumb.className = 'cell__thumb'; thumb.src = t.url;
+          if (t.type === 'video') { thumb.muted = true; }
+          cell.appendChild(thumb);
+        }
+        const url = document.createElement('input');
+        url.className = 'cell__url'; url.type = 'text';
+        url.placeholder = (t.type === 'video' ? 'URL del video' : 'URL de la imagen') + ' (/img/… o https://…)';
+        url.value = t.url || '';
+        url.oninput = (e) => { t.url = e.target.value.trim(); t.path = t.url; renderPreview(); };
+        url.onfocus = () => selectTile(t._id);
+        // al perder foco refresca la miniatura
+        url.onchange = () => renderEditor();
+        cell.appendChild(url);
+      }
+      cell.onclick = () => selectTile(t._id);
+      return cell;
+    }
+
+    function addTile(r, c, type) {
+      const t = { _id: ++uid, type: type || 'text', c, r, cs: 1, rs: 1,
+        text: '', align: 'left', size: type === 'text' ? 'm' : 'm', color: 'var(--ink)', weight: 'normal',
+        url: '', path: '', fit: 'cover', caption: '' };
+      post.tiles.push(t); selId = t._id;
+      renderDetails(); renderEditor(); renderPreview();
+      // enfoca el editor recién creado
+      const cell = $('cellGrid').querySelector('[data-tid="' + t._id + '"]');
+      const inp = cell && cell.querySelector('textarea, input');
+      if (inp) inp.focus();
+    }
+    function deleteTile(id) {
+      post.tiles = post.tiles.filter((t) => t._id !== id);
+      if (selId === id) selId = null;
+      renderDetails(); renderEditor(); renderPreview();
+    }
+    // selección ligera: no reconstruye la cuadrícula (no roba el foco al escribir)
+    function selectTile(id) {
+      selId = id;
+      document.querySelectorAll('#cellGrid .cell--filled').forEach((el) =>
+        el.classList.toggle('is-sel', +el.dataset.tid === id));
+      renderDetails();
+    }
+
+    // ---------------------------------------------------------------- DETALLES (en Diseño)
+    function curTile() { return post.tiles.find((t) => t._id === selId); }
+    function renderColorOpts() {
+      const box = $('iColorOpts'); box.innerHTML = ''; const t = curTile(); if (!t) return;
+      const colors = { 'Texto': 'var(--ink)', ...ACCENTS };
+      Object.values(colors).forEach((hex) => {
+        const b = document.createElement('button'); b.className = 'swatch' + (t.color === hex ? ' is-on' : '');
+        b.style.background = hex === 'var(--ink)' ? '#eaf2ff' : hex;
+        b.onclick = () => { t.color = hex; renderColorOpts(); restyleCell(); renderPreview(); };
+        box.appendChild(b);
+      });
+    }
+    // repinta solo el textarea del bloque seleccionado (sin reconstruir la grilla)
+    function restyleCell() {
+      const t = curTile(); if (!t) return;
+      const cell = $('cellGrid').querySelector('[data-tid="' + t._id + '"]');
+      const ta = cell && cell.querySelector('.cell__ta');
+      if (ta) styleTextEl(ta, t);
+    }
+    function renderDetails() {
+      const t = curTile();
+      if (!t) { $('detailsBody').hidden = true; $('detailsHint').hidden = false; return; }
+      $('detailsHint').hidden = true; $('detailsBody').hidden = false;
+      $('iTypeLabel').textContent = TYPE_LABEL[t.type];
+      $('iTextBox').hidden = t.type !== 'text';
+      $('iMediaBox').hidden = t.type === 'text';
+      $('iSize').value = t.size; $('iAlign').value = t.align; $('iWeight').value = t.weight;
+      $('iFit').value = t.fit; $('iCaption').value = t.caption || '';
+      $('iCs').value = t.cs; $('iRs').value = t.rs;
+      $('iCs').max = post.layout.cols - t.c + 1; $('iRs').max = post.layout.rows - t.r + 1;
+      renderColorOpts();
+    }
+    $('iSize').onchange = (e) => { const t = curTile(); if (t) { t.size = e.target.value; restyleCell(); renderPreview(); } };
+    $('iAlign').onchange = (e) => { const t = curTile(); if (t) { t.align = e.target.value; restyleCell(); renderPreview(); } };
+    $('iWeight').onchange = (e) => { const t = curTile(); if (t) { t.weight = e.target.value; restyleCell(); renderPreview(); } };
+    $('iFit').onchange = (e) => { const t = curTile(); if (t) { t.fit = e.target.value; renderPreview(); } };
+    $('iCaption').oninput = (e) => { const t = curTile(); if (t) { t.caption = e.target.value; renderPreview(); } };
+    $('iCs').onchange = (e) => { const t = curTile(); if (t) { t.cs = Math.max(1, Math.min(+e.target.value, post.layout.cols - t.c + 1)); renderEditor(); renderPreview(); } };
+    $('iRs').onchange = (e) => { const t = curTile(); if (t) { t.rs = Math.max(1, Math.min(+e.target.value, post.layout.rows - t.r + 1)); renderEditor(); renderPreview(); } };
+    $('iDelete').onclick = () => { if (selId) deleteTile(selId); };
+
+    // ---------------------------------------------------------------- PREVIEW
+    function renderPreview() {
+      const box = $('preview'); box.innerHTML = '';
+      const clean = JSON.parse(JSON.stringify(post));
+      if (!clean.tiles.length) { box.innerHTML = '<p class="muted-s">Agrega bloques para ver la vista previa.</p>'; return; }
+      box.appendChild(buildPost(clean));
+    }
+
+    // ---------------------------------------------------------------- GUARDAR
+    function payload(status) {
+      return {
+        status,
+        title: post.title || 'Sin título',
+        category: post.category,
+        excerpt: post.excerpt || '',
+        cover: post.cover || '',
+        layout: post.layout,
+        theme: post.theme,
+        tiles: post.tiles.map(({ _id, ...t }) => t),
+        updatedAt: serverTimestamp(),
+      };
+    }
+    async function save(status) {
+      if (DEMO) { toast('Modo demo: configura Firebase para guardar de verdad'); return; }
+      try {
+        const data = payload(status);
+        if (post.id) {
+          if (status === 'published') data.publishedAt = serverTimestamp();
+          await updateDoc(doc(db, NEWS_COLLECTION, post.id), data);
+        } else {
+          data.createdAt = serverTimestamp();
+          if (status === 'published') data.publishedAt = serverTimestamp();
+          const ref2 = await addDoc(collection(db, NEWS_COLLECTION), data);
+          post.id = ref2.id;
+        }
+        $('editingState').textContent = (status === 'published' ? 'Publicada' : 'Borrador guardado') + ' · editando: ' + (post.title || 'Sin título');
+        toast(status === 'published' ? '✓ Publicado' : '✓ Borrador guardado');
+        loadPosts();
+      } catch (err) { console.error(err); toast('Error al guardar: ' + (err.code || err.message)); }
+    }
+    $('publishBtn').onclick = () => save('published');
+    $('draftBtn').onclick = () => save('draft');
+    $('newBtn').onclick = () => loadIntoEditor(blank());
+
+    // ---------------------------------------------------------------- CARGAR / LISTA
+    function loadIntoEditor(p) {
+      post = JSON.parse(JSON.stringify(p));
+      post.tiles = (post.tiles || []).map((t) => ({ _id: ++uid, ...t }));
+      selId = null;
+      $('fTitle').value = post.title; $('fCategory').value = post.category; $('fExcerpt').value = post.excerpt;
+      $('fCover').value = post.cover || '';
+      const cp = $('coverPrev'); if (post.cover) { cp.src = post.cover; cp.style.display = 'block'; } else cp.style.display = 'none';
+      $('fCols').value = post.layout.cols; $('fRows').value = post.layout.rows;
+      $('editingState').textContent = post.id ? ('Editando: ' + (post.title || 'Sin título')) : 'Creando una publicación nueva.';
+      renderBgOpts(); renderAccentOpts(); renderTplOpts(); renderDetails(); renderEditor(); renderPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function loadPosts() {
+      const box = $('postList');
+      if (DEMO) { box.innerHTML = '<p class="muted-s">En modo demo no hay publicaciones guardadas. Configura Firebase para guardarlas.</p>'; return; }
+      try {
+        const snap = await getDocs(query(collection(db, NEWS_COLLECTION), orderBy('updatedAt', 'desc')));
+        if (snap.empty) { box.innerHTML = '<p class="muted-s">Sin publicaciones todavía.</p>'; return; }
+        box.innerHTML = '';
+        snap.docs.forEach((d) => {
+          const p = { id: d.id, ...d.data() };
+          const row = document.createElement('div'); row.className = 'postrow';
+          const info = document.createElement('div'); info.className = 'postrow__t';
+          info.innerHTML = '<b></b><span></span>';
+          info.querySelector('b').textContent = p.title || 'Sin título';
+          info.querySelector('span').textContent = (CATEGORIES[p.category] || '') + ' · ' + (fmtDate(p.publishedAt || p.createdAt) || 'borrador');
+          const tag = document.createElement('span'); tag.className = 'tag ' + (p.status === 'published' ? 'tag--pub' : 'tag--draft');
+          tag.textContent = p.status === 'published' ? 'Publicada' : 'Borrador';
+          const edit = document.createElement('button'); edit.className = 'mini'; edit.textContent = 'Editar';
+          edit.onclick = () => loadIntoEditor(p);
+          const del = document.createElement('button'); del.className = 'mini'; del.textContent = '🗑';
+          del.onclick = async () => { if (confirm('¿Eliminar "' + (p.title || 'esta publicación') + '"?')) { await deleteDoc(doc(db, NEWS_COLLECTION, p.id)); if (post.id === p.id) loadIntoEditor(blank()); loadPosts(); toast('Eliminada'); } };
+          row.append(info, tag, edit, del);
+          box.appendChild(row);
+        });
+      } catch (err) { box.innerHTML = '<p class="muted-s">Error: ' + (err.code || err.message) + '</p>'; }
+    }
+
+    // init
+    loadIntoEditor(blank());
+  </script>
+</body>
+</html>

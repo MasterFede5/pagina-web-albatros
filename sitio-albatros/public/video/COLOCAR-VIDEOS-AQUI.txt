@@ -1,0 +1,21 @@
+VIDEOS DE SCROLL — Grupo Cultural Albatros
+==========================================
+
+Suelta aquí tus archivos de video (MP4, H.264, sin audio, optimizados < 6 MB).
+
+- La portada (Inicio) ya espera el archivo:  recorrido.mp4
+  En cuanto lo coloques aquí, el video aparece automáticamente sobre la foto.
+  Mientras no exista, se muestra la foto de portada (todo funciona igual).
+
+Para usarlo en otra sección, en cualquier página .astro:
+
+  <VideoBand poster="/img/plantel_tecno_5.jpg" src="/video/tu-video.mp4" badge="Vida Albatros">
+    <h2 class="title">Tu título</h2>
+  </VideoBand>
+
+Opciones del componente VideoBand:
+  src     ruta del video (opcional; sin él solo se ve el póster)
+  poster  foto de respaldo (obligatoria)
+  scrub   true = el video avanza con el scroll (sección alta, efecto cinematográfico)
+  full    true = ancho completo sin bordes redondeados
+  badge   etiqueta superior (ej. "Vida Albatros")

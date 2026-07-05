@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { planteles, ui } from '../data/site';
+---
+<Layout
+  active="/planteles"
+  title="Planteles"
+  description="Nuestros planteles en Zumpango, Estado de México — Colegio Tecno y Colegio Albatros. Direcciones, teléfonos, WhatsApp, correo y cómo llegar."
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/tecno_arq_1.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="building" size={15} /> <span data-en="Our campuses">Nuestros planteles</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="Two campuses, one">Dos sedes, una misma</span>{' '}
+          <span class="gradient-text" data-en="story of excellence">historia de excelencia</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en="Two campuses in Zumpango">Dos sedes en Zumpango</b>
+          <span data-en=" — the innovation of Tecno and the tradition of Albatros, with the same passion for teaching."> — la vanguardia de Tecno y la tradición de Albatros, con la misma pasión por enseñar.</span>
+        </p>
+        <div class="hero__cta btn-row reveal" data-delay="3">
+          <a class="btn btn--primary btn--lg" href="#tecno"><Icon name="pin" size={18} /><span data-en="Tecno Campus">Colegio Tecno</span></a>
+          <a class="btn btn--ghost btn--lg" href="#albatros"><Icon name="pin" size={18} /><span data-en="Albatros Campus">Colegio Albatros</span></a>
+        </div>
+        <div class="hero__badges reveal" data-delay="4">
+          <span class="badge"><Icon name="medal" size={15} /> <span data-en="+18 years of excellence">+18 años de excelencia</span></span>
+          <span class="badge"><Icon name="building" size={15} /> <span data-en="2 campuses in Zumpango">2 planteles en Zumpango</span></span>
+          <span class="badge"><Icon name="graduation" size={15} /> <span data-en="From Preschool to Secondary">De Preescolar a Secundaria</span></span>
+        </div>
+        <div class="hero__scroll"><span class="mouse"></span><span data-en={ui.scroll.en}>{ui.scroll.es}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANTELES ===================== -->
+  {planteles.map((p, idx) => (
+    <section class="section" id={p.id}>
+      <div class="container">
+        <div class={`split${idx % 2 === 1 ? ' split--reverse' : ''}`}>
+          <!-- Galería de 4 imágenes -->
+          <div class="split__media reveal" style="aspect-ratio:auto;padding:14px;background:var(--glass);backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))">
+            <div class="grid grid-2" style="gap:14px">
+              {p.gallery.map((g, gi) => (
+                <div style="position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/3;border:1px solid var(--line-strong)">
+                  <img src={g} alt={p.name} loading="lazy" style="width:100%;height:100%;object-fit:cover" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Texto + contacto -->
+          <div class="reveal" data-delay="1">
+            <span class="eyebrow"><Icon name="building" size={15} /> <span data-en={p.badge.en}>{p.badge.es}</span></span>
+            <h2 class="title">{p.name}</h2>
+            <p class="lead mt-1" data-en={p.desc.en}>{p.desc.es}</p>
+
+            <div class="glass mt-3" style="padding:24px">
+              <div class="campus__row"><Icon name="pin" size={18} /> <span>{p.address}</span></div>
+              <div class="campus__row"><Icon name="phone" size={18} /> <span><a href={`tel:+52${p.phone.replace(/\s/g, '')}`}>{p.phone}</a></span></div>
+              <div class="campus__row"><Icon name="mail" size={18} /> <span><a href={`mailto:${p.email}`}>{p.email}</a></span></div>
+            </div>
+
+            <div class="btn-row mt-3">
+              <a class="btn btn--primary" href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} /><span data-en={ui.whatsapp.en}>{ui.whatsapp.es}</span>
+              </a>
+              <a class="btn btn--ghost" href={`tel:+52${p.phone.replace(/\s/g, '')}`}>
+                <Icon name="phone" size={16} /><span data-en={ui.callUs.en}>{ui.callUs.es}</span>
+              </a>
+              <a class="btn btn--ghost" href={`mailto:${p.email}`}>
+                <Icon name="mail" size={16} /><span data-en={ui.emailUs.en}>{ui.emailUs.es}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa embebido -->
+        <div class="glass mt-3 reveal" data-delay="2" style="padding:14px">
+          <iframe
+            loading="lazy"
+            title={p.name}
+            src={`https://www.google.com/maps?q=${p.coords[0]},${p.coords[1]}&z=16&output=embed`}
+            style="width:100%;height:320px;border:0;border-radius:var(--r-lg)"
+          ></iframe>
+          <div class="btn-row mt-2" style="justify-content:center">
+            <a class="btn btn--ghost" href={p.maps} target="_blank" rel="noopener">
+              <Icon name="compass" size={16} /><span data-en={ui.howToGet.en}>{ui.howToGet.es}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Come visit us">Ven a conocernos</span></span>
+        <h2 class="title"><span data-en="Visit the campus that fits your">Visita el plantel ideal para tu</span> <span class="gradient-text" data-en="family">familia</span></h2>
+        <p class="lead center" data-en="Book a visit, tour our facilities and discover why we are the best decision for your children's growth.">Agenda una visita, recorre nuestras instalaciones y descubre por qué somos la mejor decisión para el desarrollo de tus hijos.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

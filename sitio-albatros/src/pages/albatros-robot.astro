@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { ui } from '../data/site';
+---
+<Layout
+  active="/albatros-robot"
+  title="Albatros Robótico"
+  description="De la naturaleza a la innovación: una experiencia inmersiva donde el albatros se transforma en el futuro. Tecnología y robótica con propósito en el Grupo Cultural Albatros."
+  image="/img/robot/robot-081.webp"
+>
+  <section class="seq" data-seq data-seq-base="/img/robot/robot-" data-seq-ext=".webp" data-seq-count="82" data-seq-pad="3" style="height:540vh">
+    <div class="seq__stage">
+      <canvas class="seq__canvas"></canvas>
+      <div class="seq__veil"></div>
+
+      <div class="seq__overlay">
+        <!-- 1 -->
+        <div class="seq__panel seq__panel--l glass--smoke" data-at="0.08" data-span="0.1">
+          <span class="eyebrow"><Icon name="dna" size={15} /> <span data-en="Robotic Albatross">Albatros Robótico</span></span>
+          <h2 class="title"><span data-en="From nature">De la naturaleza</span> <span class="gradient-text" data-en="to innovation">a la innovación</span></h2>
+          <p data-en="The albatross — a symbol of freedom and excellence — begins its transformation. That is how we teach: honoring our roots while embracing the future.">El albatros —símbolo de libertad y excelencia— inicia su transformación. Así enseñamos: honrando la raíz mientras abrazamos el futuro.</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="seq__panel seq__panel--r glass--smoke" data-at="0.5" data-span="0.12">
+          <span class="eyebrow"><Icon name="cpu" size={15} /> <span data-en="Technology & Robotics">Tecnología y Robótica</span></span>
+          <h2 class="title"><span data-en="Tradition that">Tradición que se</span> <span class="gradient-text--red" data-en="transforms">transforma</span></h2>
+          <p data-en="Where +18 years of educational tradition merge with technological vanguard: computational thinking, robotics and design with purpose.">Donde la tradición educativa de +18 años se funde con la vanguardia tecnológica: pensamiento computacional, robótica y diseño con propósito.</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="seq__panel glass--smoke" data-at="0.91" data-span="0.12" style="text-align:center">
+          <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="The future takes shape">El futuro toma forma</span></span>
+          <h2 class="title"><span data-en="We shape">Formamos a los</span> <span class="gradient-text" data-en="tomorrow's creators">creadores del mañana</span></h2>
+          <p style="margin-inline:auto" data-en="Every student develops the skills to lead the age of innovation.">Cada alumno desarrolla las habilidades para liderar la era de la innovación.</p>
+          <div class="btn-row" style="justify-content:center;margin-top:22px">
+            <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+            <a class="btn btn--ghost btn--lg" href="/oferta"><Icon name="cpu" size={18} /><span data-en="Explore the program">Ver el programa</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="seq__progress"><span></span></div>
+      <div class="seq__hint"><span class="mouse"></span><span data-en="Scroll to transform">Desplázate para transformar</span></div>
+      <div class="seq__loader" data-en="Loading experience…">Cargando experiencia…</div>
+    </div>
+  </section>
+</Layout>

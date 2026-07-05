@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { ui } from '../data/site';
+---
+<Layout title="Página no encontrada" active="/404">
+  <section class="hero" style="text-align:center">
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner" style="max-width:680px;margin-inline:auto">
+        <span class="eyebrow eyebrow--center"><Icon name="compass" size={15} /> Error 404</span>
+        <h1 class="title title--xl"><span class="gradient-text" data-en="Lost the way?">¿Te perdiste el rumbo?</span></h1>
+        <p class="lead center" data-en="The page you are looking for doesn't exist or has moved. Let's get you back on track.">La página que buscas no existe o cambió de lugar. Te ayudamos a volver al camino.</p>
+        <div class="btn-row mt-3" style="justify-content:center">
+          <a class="btn btn--primary btn--lg" href="/"><Icon name="arrowLeft" size={18} /><span data-en="Back home">Volver al inicio</span></a>
+          <button class="btn btn--ghost btn--lg" data-tour-open type="button"><Icon name="compass" size={18} /><span data-en={ui.startTour.en}>{ui.startTour.es}</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

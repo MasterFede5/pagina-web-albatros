@@ -1,0 +1,51 @@
+---
+import { tour, site, ui } from '../data/site';
+import Icon from './Icon.astro';
+---
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Recorrido virtual" aria-hidden="true">
+  <div class="tour__viewport">
+    {tour.map((s, i) => (
+      <section class={`tour__slide ${i === 0 ? 'is-active' : ''}`} data-slide={i}>
+        <div class="tour__bg"><img src={s.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+        <div class="tour__content">
+          <span class="tour__chapter" data-en={s.chapter.en}>{s.chapter.es}</span>
+          <h2 class="tour__title" data-en={s.title.en}>{s.title.es}</h2>
+          <p class="tour__text" data-en={s.text.en}>{s.text.es}</p>
+          {s.cta && (
+            <div class="tour__actions">
+              <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+              <a class="btn btn--ghost btn--lg" href="/contacto"><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="tour__ui">
+    <div class="tour__segs" id="tourSegs">
+      {tour.map(() => (<div class="tour__seg"><span class="tour__seg__fill"></span></div>))}
+    </div>
+    <div class="tour__brand">
+      <img src="/img/logo.svg" alt="" class="logo-mono" width="34" height="34" />
+      <span>{site.shortName}</span>
+    </div>
+    <button class="tour__close" data-tour-close type="button">
+      <span data-en={ui.close.en}>{ui.close.es}</span><Icon name="x" size={16} />
+    </button>
+    <div class="tour__counter"><b id="tourCur">1</b> / {tour.length}</div>
+    <div class="tour__rail" id="tourRail">
+      {tour.map((s, i) => (
+        <button class={`tour__chip ${i === 0 ? 'is-active' : ''}`} data-go={i} type="button" aria-label={s.chapter.es}>
+          <span class="tour__chip__img" style={`background-image:url(${s.img})`}></span>
+          <span class="tour__chip__label" data-en={s.chapter.en}>{s.chapter.es}</span>
+        </button>
+      ))}
+    </div>
+    <div class="tour__nav">
+      <button class="tour__play" data-tour-play type="button" aria-label="Auto"><Icon name="play" size={16} class="ico-play" /><Icon name="pause" size={16} class="ico-pause" /> <span data-en="Auto">Auto</span></button>
+      <button class="tour__btn" data-tour-prev type="button" aria-label={ui.prev.es}><Icon name="arrowLeft" size={22} /></button>
+      <button class="tour__btn" data-tour-next type="button" aria-label={ui.next.es}><Icon name="arrowRight" size={22} /></button>
+    </div>
+  </div>
+</div>

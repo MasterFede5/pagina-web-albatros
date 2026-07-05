@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Publicaciones de noticias / logros.
+    //  · Lectura pública SOLO de las publicadas (status == "published").
+    //  · Borradores y escritura: únicamente usuarios autenticados (panel).
+    match /noticias/{postId} {
+      allow read: if resource.data.status == 'published'
+                  || request.auth != null;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Todo lo demás cerrado por defecto.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

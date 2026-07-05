@@ -1,0 +1,245 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site, oferta, niveles, logros, planteles, testimonios, ui } from '../data/site';
+---
+<Layout active="/">
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/tecno_arq_1.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="sparkle" size={15} /> {site.name} · <span data-en="Zumpango, Mexico">Zumpango, México</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="Where your child's story">Donde la historia de tu hijo</span>{' '}
+          <span class="gradient-text" data-en="becomes their professional future.">se convierte en su desarrollo profesional.</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en="Educational excellence for +18 years">Excelencia educativa desde hace +18 años</b>
+          <span data-en=" in Zumpango — from Preschool to Secondary, with Cambridge &amp; Oxford English, robotics, swimming and sport."> en Zumpango — de Preescolar a Secundaria, con inglés Cambridge &amp; Oxford, robótica, natación y deporte.</span>
+        </p>
+        <div class="hero__cta btn-row reveal" data-delay="3">
+          <button class="btn btn--primary btn--lg" data-tour-open type="button">
+            <Icon name="compass" size={18} /><span data-en={ui.startTour.en}>{ui.startTour.es}</span>
+          </button>
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/planteles"><span data-en={ui.viewCampuses.en}>{ui.viewCampuses.es}</span></a>
+        </div>
+        <div class="hero__badges reveal" data-delay="4">
+          <span class="badge"><Icon name="medal" size={15} /> <span data-en="Intl. Bronze Medal · SIMOC 2025">Medalla Bronce Intl. · SIMOC 2025</span></span>
+          <span class="badge"><Icon name="trophy" size={15} /> <span data-en="1st place · Knowledge Olympiad">1.er lugar · Olimpiada del Conocimiento</span></span>
+          <span class="badge"><Icon name="badge" size={15} /> <span data-en="Cambridge Quality Institution">Institución Quality Cambridge</span></span>
+        </div>
+        <div class="hero__scroll"><span class="mouse"></span><span data-en={ui.scroll.en}>{ui.scroll.es}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="glass" style="padding:clamp(28px,4vw,44px)">
+        <div class="grid grid-4">
+          <div class="stat reveal"><div class="stat__num"><span data-count="18" data-suffix="+">18+</span></div><div class="stat__label" data-en="Years of excellence">Años de excelencia</div></div>
+          <div class="stat reveal" data-delay="1"><div class="stat__num"><span data-count="2">2</span></div><div class="stat__label" data-en="Campuses in Zumpango">Planteles en Zumpango</div></div>
+          <div class="stat reveal" data-delay="2"><div class="stat__num"><span data-count="3">3</span></div><div class="stat__label" data-en="Educational levels">Niveles educativos</div></div>
+          <div class="stat reveal" data-delay="3"><div class="stat__num"><span data-count="6" data-suffix="+">6+</span></div><div class="stat__label" data-en="Programs &amp; disciplines">Programas y disciplinas</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OFERTA ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="dna" size={15} /> <span data-en="Nature-inspired innovation">Innovación inspirada en la naturaleza</span></span>
+        <h2 class="title"><span data-en="A world of">Un mundo de</span> <span class="gradient-text" data-en="opportunities">oportunidades</span></h2>
+        <p class="lead" data-en="A comprehensive education that develops academic, human and technological skills — so every student discovers their full potential.">Una formación integral que desarrolla habilidades académicas, humanas y tecnológicas para que cada alumno descubra todo su potencial.</p>
+      </div>
+      <div class="grid grid-3">
+        {oferta.map((o, i) => (
+          <article class="card card--link reveal" data-delay={(i % 3) + 1}>
+            <div class="card__icon"><Icon name={o.icon} size={26} /></div>
+            <h3 data-en={o.title.en}>{o.title.es}</h3>
+            <p data-en={o.desc.en}>{o.desc.es}</p>
+          </article>
+        ))}
+      </div>
+      <div class="center mt-3 reveal">
+        <a class="btn btn--ghost btn--lg" href="/oferta"><span data-en="View full program">Ver oferta completa</span><Icon name="arrowRight" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ALBATROS ROBÓTICO (cinemática full-screen, video completo y visible) ===================== -->
+  <section class="seq seq--bright" data-seq data-seq-base="/img/robot/robot-" data-seq-ext=".webp" data-seq-count="82" data-seq-pad="3" data-seq-fit="contain" style="height:340vh">
+    <div class="seq__stage">
+      <canvas class="seq__canvas"></canvas>
+      <div class="seq__veil"></div>
+      <div class="seq__overlay">
+        <div class="seq__panel seq__panel--l" data-at="0.5" data-span="0.5" style="text-shadow:0 6px 30px rgba(0,0,0,.85)">
+          <span class="eyebrow"><Icon name="dna" size={15} /> <span data-en="Robotic Albatross">Albatros Robótico</span></span>
+          <h2 class="title"><span data-en="Where tradition becomes">Donde la tradición se vuelve</span> <span class="gradient-text" data-en="the future">futuro</span></h2>
+          <p data-en="From nature to innovation — our vision of technology and robotics. Scroll and watch the albatross transform." style="text-shadow:0 4px 22px rgba(0,0,0,.9)">De la naturaleza a la innovación: nuestra visión de la tecnología y la robótica. Desplázate y mira al albatros transformarse.</p>
+          <div class="btn-row mt-2">
+            <a class="btn btn--primary btn--lg" href="/albatros-robot"><Icon name="cpu" size={18} /><span data-en="See the full experience">Ver la experiencia completa</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="seq__progress"><span></span></div>
+      <div class="seq__hint"><span class="mouse"></span><span data-en="Scroll to transform">Desplázate para transformar</span></div>
+      <div class="seq__loader" data-en="Loading…">Cargando…</div>
+    </div>
+  </section>
+
+  <!-- ===================== TOUR PROMO ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="tourpromo reveal">
+        <div class="tourpromo__bg"><img src="/img/familia_012.jpg" alt="" loading="lazy" /></div>
+        <div class="tourpromo__inner">
+          <button class="tourpromo__play" data-tour-open type="button" aria-label={ui.startTour.es}><Icon name="play" size={30} /></button>
+          <span class="eyebrow"><span data-en="Virtual tour">Recorrido virtual</span></span>
+          <h2 class="title" data-en="Get to know the school in 90 seconds">Conoce la escuela en 90 segundos</h2>
+          <p class="lead" data-en="An immersive, guided presentation that walks you through who we are, our programs, achievements and campuses — at your pace.">Una presentación guiada e inmersiva que te lleva por quiénes somos, nuestra oferta, logros y planteles — a tu ritmo.</p>
+          <div class="btn-row mt-2">
+            <button class="btn btn--primary btn--lg" data-tour-open type="button"><Icon name="compass" size={18} /><span data-en={ui.startTour.en}>{ui.startTour.es}</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NIVELES ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="graduation" size={15} /> <span data-en="Educational levels">Niveles educativos</span></span>
+        <h2 class="title"><span data-en="We accompany every">Acompañamos cada</span> <span class="gradient-text" data-en="stage">etapa</span></h2>
+      </div>
+      <div class="grid grid-3">
+        {niveles.map((n, i) => (
+          <a class="card card--link reveal" href={`/niveles#${n.id}`} data-delay={i + 1}>
+            <span class="chip" style={`border-color:${n.color}66;color:#fff`} data-en={n.age.en}>{n.age.es}</span>
+            <h3 style="margin-top:14px" data-en={n.name.en}>{n.name.es}</h3>
+            <p data-en={n.desc.en}>{n.desc.es}</p>
+            <span class="btn btn--ghost" style="margin-top:18px"><span data-en="Learn more">Saber más</span><Icon name="arrowRight" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOGROS ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="glass" style="padding:clamp(32px,5vw,56px)">
+        <div class="section__head">
+          <span class="eyebrow"><Icon name="trophy" size={15} /> <span data-en="Proven excellence">Excelencia comprobada</span></span>
+          <h2 class="title"><span data-en="Achievement after">Logro tras</span> <span class="gradient-text--red" data-en="achievement">logro</span></h2>
+        </div>
+        <div class="grid grid-2">
+          {logros.map((l, i) => (
+            <div class="medal reveal" data-delay={(i % 2) + 1}>
+              <span class="medal__ico"><Icon name={l.icon} size={24} /></span>
+              <div>
+                <h4>{l.year && <span style="color:var(--c-gold)">{l.year} · </span>}<span data-en={l.title.en}>{l.title.es}</span></h4>
+                <p data-en={l.desc.en}>{l.desc.es}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANTELES ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="building" size={15} /> <span data-en="Our campuses">Nuestros planteles</span></span>
+        <h2 class="title"><span data-en="Two campuses, one">Dos planteles, una misma</span> <span class="gradient-text" data-en="passion for teaching">pasión por enseñar</span></h2>
+      </div>
+      <div class="grid grid-2">
+        {planteles.map((p, i) => (
+          <article class="campus reveal" data-delay={i + 1}>
+            <div class="campus__img">
+              <span class="campus__tag badge"><Icon name="pin" size={14} /> <span data-en={p.badge.en}>{p.badge.es}</span></span>
+              <img src={p.image} alt={p.name} loading="lazy" />
+            </div>
+            <div class="campus__body">
+              <h3>{p.name}</h3>
+              <p data-en={p.desc.en}>{p.desc.es}</p>
+              <div class="campus__row"><Icon name="pin" size={18} /> <span>{p.address}</span></div>
+              <div class="campus__actions">
+                <a class="btn btn--primary" href={`/planteles#${p.id}`}><span data-en="View campus">Ver plantel</span></a>
+                <a class="btn btn--ghost" href={p.maps} target="_blank" rel="noopener"><Icon name="compass" size={16} /><span data-en={ui.howToGet.en}>{ui.howToGet.es}</span></a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO VUELO (secuencia full-screen por scroll) ===================== -->
+  <section class="seq" data-seq data-seq-base="/img/flight/flight-" data-seq-ext=".webp" data-seq-count="82" data-seq-pad="3" style="height:300vh">
+    <div class="seq__stage">
+      <canvas class="seq__canvas"></canvas>
+      <div class="seq__veil"></div>
+      <div class="seq__overlay">
+        <div class="seq__panel glass--smoke" data-at="0.5" data-span="0.46" style="text-align:center">
+          <span class="eyebrow eyebrow--center"><Icon name="heart" size={15} /> <span data-en="Albatros Life">Vida Albatros</span></span>
+          <h2 class="title"><span data-en="Every day, a new">Cada día comienza una</span> <span class="gradient-text" data-en="story begins">nueva historia</span></h2>
+          <p style="margin-inline:auto" data-en="Scroll: the albatross takes flight. Spaces designed so curiosity, talent and friendship grow together.">Desplázate: el albatros levanta el vuelo. Espacios diseñados para que la curiosidad, el talento y la amistad crezcan juntos.</p>
+          <div class="btn-row" style="justify-content:center;margin-top:20px">
+            <button class="btn btn--primary btn--lg" data-tour-open type="button"><Icon name="play" size={18} /><span data-en="Watch the tour">Ver el recorrido</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="seq__progress"><span></span></div>
+      <div class="seq__hint"><span class="mouse"></span><span data-en="Scroll">Desplázate</span></div>
+      <div class="seq__loader" data-en="Loading…">Cargando…</div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIOS ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="heart" size={15} /> <span data-en="Families that trust us">Familias que confían</span></span>
+        <h2 class="title"><span data-en="Stories that make us">Historias que nos llenan de</span> <span class="gradient-text--red" data-en="proud">orgullo</span></h2>
+      </div>
+      <div class="grid grid-2">
+        {testimonios.map((tt, i) => (
+          <figure class="card quote reveal" data-delay={i + 1}>
+            <div class="quote__mark">“</div>
+            <p data-en={tt.quote.en}>{tt.quote.es}</p>
+            <figcaption class="quote__by">
+              <img src={tt.img} alt="" loading="lazy" />
+              <span><b data-en={tt.by.en}>{tt.by.es}</b><span class="muted" data-en={tt.role.en}>{tt.role.es}</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Admissions open">Inscripciones abiertas</span></span>
+        <h2 class="title"><span data-en="Their future starts">Su futuro empieza</span> <span class="gradient-text" data-en="here">aquí</span></h2>
+        <p class="lead center" data-en="Book a visit, meet our team and discover why we are the best decision for your children's growth.">Agenda una visita, conoce a nuestro equipo y descubre por qué somos la mejor decisión para el desarrollo de tus hijos.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

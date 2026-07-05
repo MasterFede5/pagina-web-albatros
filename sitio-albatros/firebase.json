@@ -1,0 +1,43 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "hosting": [
+    {
+      "target": "main",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "headers": [
+        {
+          "source": "**/*.@(webp|jpg|jpeg|png|svg|gif|woff2|css|js)",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+        }
+      ]
+    },
+    {
+      "target": "lms",
+      "public": "public/campus",
+      "ignore": ["firebase.json", "**/.*"],
+      "headers": [
+        {
+          "source": "**/*.@(webp|css)",
+          "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+        }
+      ]
+    },
+    {
+      "target": "robot",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "redirects": [{ "source": "/", "destination": "/albatros-robot/", "type": 302 }]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { oferta, ui } from '../data/site';
+---
+<Layout
+  active="/oferta"
+  title="Oferta Educativa"
+  description="Oferta educativa del Grupo Cultural Albatros: inglés Cambridge & Oxford, tecnología y robótica, natación en alberca climatizada, danza, dibujo y deportes. Formación integral en Zumpango."
+  image="/img/natacion_06.jpg"
+>
+  <!-- ===================== HÉROE ===================== -->
+  <section class="hero">
+    <div class="hero__bg"><img src="/img/natacion_06.jpg" alt="" fetchpriority="high" /></div>
+    <span class="hero__glow hero__glow--a"></span>
+    <span class="hero__glow hero__glow--b"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow reveal"><Icon name="dna" size={15} /> <span data-en="Nature-inspired innovation">Innovación inspirada en la naturaleza</span></span>
+        <h1 class="title title--xl reveal" data-delay="1">
+          <span data-en="Everything your child needs to">Todo lo que tu hijo necesita para</span>{' '}
+          <span class="gradient-text" data-en="grow without limits.">crecer sin límites.</span>
+        </h1>
+        <p class="hero__promise reveal" data-delay="2">
+          <b data-en="A comprehensive education that goes beyond the classroom.">Una formación integral que va más allá del aula.</b>
+          <span data-en=" English, technology, sport and art that develop the academic, human and technological skills of every student."> Inglés, tecnología, deporte y arte que desarrollan las habilidades académicas, humanas y tecnológicas de cada alumno.</span>
+        </p>
+        <div class="hero__cta btn-row reveal" data-delay="3">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <button class="btn btn--primary btn--lg" data-tour-open type="button">
+            <Icon name="compass" size={18} /><span data-en={ui.startTour.en}>{ui.startTour.es}</span>
+          </button>
+          <a class="btn btn--ghost btn--lg" href="/niveles"><span data-en="View levels">Ver niveles</span></a>
+        </div>
+        <div class="hero__badges reveal" data-delay="4">
+          <span class="badge"><Icon name="globe" size={15} /> <span data-en="Cambridge & Oxford English">Inglés Cambridge & Oxford</span></span>
+          <span class="badge"><Icon name="cpu" size={15} /> <span data-en="Technology & robotics">Tecnología y robótica</span></span>
+          <span class="badge"><Icon name="wave" size={15} /> <span data-en="Heated pool">Alberca climatizada</span></span>
+        </div>
+        <div class="hero__scroll"><span class="mouse"></span><span data-en={ui.scroll.en}>{ui.scroll.es}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OFERTA COMPLETA ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Our programs">Nuestra oferta</span></span>
+        <h2 class="title"><span data-en="A world of">Un mundo de</span> <span class="gradient-text" data-en="opportunities">oportunidades</span></h2>
+        <p class="lead" data-en="Six pillars that, combined, shape confident, curious and prepared students — ready for the challenges of the future.">Seis pilares que, combinados, forman estudiantes seguros, curiosos y preparados para los retos del futuro.</p>
+      </div>
+      <div class="grid grid-3">
+        {oferta.map((o, i) => (
+          <article class="card reveal" data-delay={(i % 3) + 1}>
+            <div class="card__icon"><Icon name={o.icon} size={26} /></div>
+            <h3 data-en={o.title.en}>{o.title.es}</h3>
+            <p data-en={o.desc.en}>{o.desc.es}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DESTACADOS ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <!-- a) Inglés Cambridge & Oxford -->
+      <div class="split reveal">
+        <div class="split__media">
+          <img src="/img/conocimiento_001.jpg" alt="" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow"><Icon name="globe" size={15} /> <span data-en="International English">Inglés internacional</span></span>
+          <h2 class="title"><span data-en="Cambridge &">Inglés Cambridge &</span> <span class="gradient-text" data-en="Oxford English">Oxford</span></h2>
+          <p class="lead" data-en="A bilingual program with daily English from preschool, taught by certified teachers and backed by exams recognized all over the world.">Un programa bilingüe con inglés diario desde preescolar, impartido por docentes certificados y respaldado por exámenes reconocidos en todo el mundo.</p>
+          <ul>
+            <li><Icon name="check" /> <span data-en="Internationally recognized Cambridge & Oxford certifications">Certificación internacional Cambridge & Oxford</span></li>
+            <li><Icon name="check" /> <span data-en="Year-round preparation for official exams">Preparación a exámenes oficiales durante todo el año</span></li>
+            <li><Icon name="check" /> <span data-en="Daily immersion from preschool to secondary">Inmersión diaria de preescolar a secundaria</span></li>
+            <li><Icon name="check" /> <span data-en='Recognized as a Cambridge "Quality" institution'>Distinción Institución "Quality" Cambridge</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <!-- b) Tecnología y Robótica -->
+      <div class="split split--reverse reveal">
+        <div class="split__media">
+          <img src="/img/tecno_arq_8.jpg" alt="" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow"><Icon name="cpu" size={15} /> <span data-en="Innovation & science">Innovación y ciencia</span></span>
+          <h2 class="title"><span data-en="Technology and">Tecnología y</span> <span class="gradient-text--red" data-en="Robotics">Robótica</span></h2>
+          <p class="lead" data-en="Computational thinking, coding and robotics that turn curiosity into real projects — innovation inspired by nature and applied science.">Pensamiento computacional, programación y robótica que convierten la curiosidad en proyectos reales: innovación inspirada en la naturaleza y ciencia aplicada.</p>
+          <ul>
+            <li><Icon name="cpu" /> <span data-en="Coding and robotics labs by level">Laboratorios de programación y robótica por niveles</span></li>
+            <li><Icon name="dna" /> <span data-en="STEM and science projects connected to the real world">Proyectos STEM y de ciencia conectados al mundo real</span></li>
+            <li><Icon name="medal" /> <span data-en="Math olympiads and international competitions">Olimpiadas de matemáticas y competencias internacionales</span></li>
+            <li><Icon name="monitor" /> <span data-en="Digital tools and tech citizenship from an early age">Herramientas digitales y ciudadanía tecnológica desde temprana edad</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <!-- c) Natación en alberca climatizada -->
+      <div class="split reveal">
+        <div class="split__media">
+          <img src="/img/natacion_02.jpg" alt="" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow"><Icon name="wave" size={15} /> <span data-en="On-site heated pool">Alberca climatizada propia</span></span>
+          <h2 class="title"><span data-en="Swimming all">Natación todo el</span> <span class="gradient-text" data-en="year round">año</span></h2>
+          <p class="lead" data-en="Our own heated pool lets every student train in comfort and safety, with level-based programs that build confidence, health and discipline.">Nuestra alberca climatizada permite que cada alumno entrene con comodidad y seguridad, con programas por niveles que desarrollan confianza, salud y disciplina.</p>
+          <ul>
+            <li><Icon name="check" /> <span data-en="Heated pool available throughout the school year">Alberca climatizada disponible durante todo el ciclo escolar</span></li>
+            <li><Icon name="check" /> <span data-en="Level-based training, from beginners to competition">Entrenamiento por niveles, de la iniciación a la competencia</span></li>
+            <li><Icon name="check" /> <span data-en="Certified instructors and constant supervision">Instructores certificados y supervisión constante</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DISCIPLINAS ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section__head center">
+        <span class="eyebrow eyebrow--center"><Icon name="ball" size={15} /> <span data-en="Disciplines & activities">Disciplinas y actividades</span></span>
+        <h2 class="title"><span data-en="Talent that reveals">Talento que se revela</span> <span class="gradient-text--red" data-en="in every discipline">en cada disciplina</span></h2>
+        <p class="lead" data-en="Beyond academics, every student discovers their passion among a wide range of sports, artistic and technological disciplines.">Más allá de lo académico, cada alumno descubre su pasión entre una amplia gama de disciplinas deportivas, artísticas y tecnológicas.</p>
+      </div>
+      <div class="btn-row center reveal" style="justify-content:center;flex-wrap:wrap;gap:14px">
+        <span class="chip"><Icon name="ball" size={15} /> <span data-en="Basketball">Basquetbol</span></span>
+        <span class="chip"><Icon name="target" size={15} /> <span data-en="Handball">Handball</span></span>
+        <span class="chip"><Icon name="ball" size={15} /> <span data-en="Football">Fútbol</span></span>
+        <span class="chip"><Icon name="palette" size={15} /> <span data-en="Dance">Danza</span></span>
+        <span class="chip"><Icon name="palette" size={15} /> <span data-en="Drawing">Dibujo</span></span>
+        <span class="chip"><Icon name="monitor" size={15} /> <span data-en="Computing">Computación</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="ctaband reveal">
+        <span class="eyebrow eyebrow--center"><Icon name="sparkle" size={15} /> <span data-en="Admissions open">Inscripciones abiertas</span></span>
+        <h2 class="title"><span data-en="Discover everything we have">Descubre todo lo que tenemos</span> <span class="gradient-text" data-en="for your children">para tus hijos</span></h2>
+        <p class="lead center" data-en="Book a visit, meet our programs in person and discover why we are the best decision for your children's growth.">Agenda una visita, conoce nuestra oferta en persona y descubre por qué somos la mejor decisión para el desarrollo de tus hijos.</p>
+        <div class="btn-row center mt-2" style="justify-content:center">
+          <a class="btn btn--red btn--lg" href="/admisiones"><span data-en={ui.enroll.en}>{ui.enroll.es}</span></a>
+          <a class="btn btn--ghost btn--lg" href="/contacto"><Icon name="phone" size={18} /><span data-en={ui.scheduleVisit.en}>{ui.scheduleVisit.es}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
